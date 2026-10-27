@@ -1,0 +1,187 @@
+[
+  {
+    "name": "Beedrill",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/beedrill.jpg"
+  },
+  {
+    "name": "Breloom",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/breloom.jpg"
+  },
+  {
+    "name": "Chien Pao",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/chien-pao.jpg"
+  },
+  {
+    "name": "Deoxys",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/deoxys.jpg"
+  },
+  {
+    "name": "Dragonite",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/dragonite.jpg"
+  },
+  {
+    "name": "Glaceon",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/glaceon.jpg"
+  },
+  {
+    "name": "Goodra",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/goodra.jpg"
+  },
+  {
+    "name": "Greninja",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/greninja.jpg"
+  },
+  {
+    "name": "Heracross",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/heracross.jpg"
+  },
+  {
+    "name": "Hitmonchan",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/hitmonchan.jpg"
+  },
+  {
+    "name": "Hitmonlee",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/hitmonlee.jpg"
+  },
+  {
+    "name": "Ho Oh",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/ho-oh.jpg"
+  },
+  {
+    "name": "Infernape",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/infernape.jpg"
+  },
+  {
+    "name": "Leafeon",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/leafeon.jpg"
+  },
+  {
+    "name": "Lugia",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/lugia.jpg"
+  },
+  {
+    "name": "Manectric",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/manectric.jpg"
+  },
+  {
+    "name": "Milotic",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/milotic.jpg"
+  },
+  {
+    "name": "Pikachu",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/pikachu.jpg"
+  },
+  {
+    "name": "Sandslash",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/sandslash.jpg"
+  },
+  {
+    "name": "Skarmory",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/skarmory.jpg"
+  },
+  {
+    "name": "Sylveon",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/sylveon.jpg"
+  },
+  {
+    "name": "Talonflame",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/talonflame.jpg"
+  },
+  {
+    "name": "Torterra",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/torterra.jpg"
+  },
+  {
+    "name": "Typhlosion",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/typhlosion.jpg"
+  },
+  {
+    "name": "Tyranitar",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/tyranitar.jpg"
+  },
+  {
+    "name": "Zangoose",
+    "category": "Mechs",
+    "url": "/assets/cards/mechs/zangoose.jpg"
+  },
+  {
+    "name": "Celebi Support Mini Mech",
+    "category": "Support",
+    "url": "/assets/cards/support/celebi-support-mini-mech.jpg"
+  },
+  {
+    "name": "Diglett Support Drone",
+    "category": "Support",
+    "url": "/assets/cards/support/diglett-support-drone.jpg"
+  },
+  {
+    "name": "Flaaffy Support Drone",
+    "category": "Support",
+    "url": "/assets/cards/support/flaaffy-support-drone.jpg"
+  },
+  {
+    "name": "Reuniclus Support Drone",
+    "category": "Support",
+    "url": "/assets/cards/support/reuniclus-support-drone.jpg"
+  },
+  {
+    "name": "Zubat Support Drone",
+    "category": "Support",
+    "url": "/assets/cards/support/zubat-support-drone.jpg"
+  },
+  {
+    "name": "Ablative Thermal Armor",
+    "category": "Armor",
+    "url": "/assets/cards/equipment/ablative-thermal-armor.jpg"
+  },
+  {
+    "name": "Cryo Insulated Frost Armor",
+    "category": "Armor",
+    "url": "/assets/cards/equipment/cryo-insulated-frost-armor.jpg"
+  },
+  {
+    "name": "Hydro Sealed Pressurized Plating",
+    "category": "Armor",
+    "url": "/assets/cards/equipment/hydro-sealed-pressurized-plating.jpg"
+  },
+  {
+    "name": "Greninja Alternate",
+    "category": "Alternate art",
+    "url": "/assets/cards/alternates/greninja-alternate.jpeg"
+  },
+  {
+    "name": "Torterra Alternate",
+    "category": "Alternate art",
+    "url": "/assets/cards/alternates/torterra-alternate.jpeg"
+  },
+  {
+    "name": "Tyranitar Alternate",
+    "category": "Alternate art",
+    "url": "/assets/cards/alternates/tyranitar-alternate.jpeg"
+  }
+]
