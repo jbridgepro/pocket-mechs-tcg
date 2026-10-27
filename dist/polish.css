@@ -37,3 +37,227 @@ button,.filelabel{min-height:44px;border-radius:10px;border-color:#38535c;backgr
 .combat-fx-layer{position:fixed;overflow:hidden;z-index:20;pointer-events:none;contain:strict}.fx-point{position:absolute;display:grid;place-items:center;pointer-events:none}.fx-point:before{content:'';position:absolute;inset:10%;border:2px solid var(--fx-color);border-radius:14px;box-shadow:0 0 20px var(--fx-color),inset 0 0 18px var(--fx-color);animation:fx-ring .55s ease-out both}.fx-burst{position:absolute;font-size:clamp(25px,5vw,46px);line-height:1;color:var(--fx-color);text-shadow:0 0 12px var(--fx-color);animation:fx-burst .55s ease-out both}.fx-source:before{animation:fx-source .45s ease-out both}.fx-source .fx-burst{display:none}.fx-destroy>button{width:100%;height:100%;opacity:.85;animation:fx-destroy .55s ease-in both}.fx-label{position:absolute;bottom:8%;padding:3px 7px;border-radius:6px;background:#07151eea;color:#fff;font:800 11px system-ui;text-align:center;animation:fx-label .55s ease-out both}.fx-projectile{position:absolute;color:var(--fx-color);font-size:30px;text-shadow:0 0 12px var(--fx-color);animation:fx-flight .38s ease-in both}.fx-spore .fx-burst{letter-spacing:7px}.fx-stomp:before{border-width:5px;border-radius:30%;animation-duration:.35s}.fx-heal:before,.fx-shield:before,.fx-attach:before{border-radius:50%}.fx-status:before{border-style:dashed}
 @keyframes fx-ring{0%{opacity:0;transform:scale(.55)}35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}@keyframes fx-source{0%{opacity:0;transform:scale(.85)}40%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(1)}}@keyframes fx-burst{0%,20%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1.5)}}@keyframes fx-flight{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(calc(var(--dx) - 50%),calc(var(--dy) - 50%)) scale(1.1)}}@keyframes fx-destroy{0%,35%{opacity:.9;filter:brightness(1.5)}100%{opacity:0;transform:scale(.8);filter:brightness(2)}}@keyframes fx-label{0%{opacity:0;transform:translateY(8px)}30%,70%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
 @media(prefers-reduced-motion:reduce){.combat-fx-layer *{animation:none!important}.fx-point:before{opacity:1;transform:none}.fx-burst{opacity:1;font-size:24px}.fx-source:before{opacity:.6}.fx-destroy>button{opacity:.7}.fx-label{opacity:1}}
+
+/* --- ENHANCED STATS & COMBAT ANIMATIONS --- */
+.card-art-wrap{position:relative;width:100%}
+.card-cost-badge{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:3px;background:#05131ee8;border:1px solid #ffcb77;border-radius:8px;padding:3px 7px;font:700 12px 'Barlow Condensed',sans-serif;color:#ffd78a;box-shadow:0 4px 12px #00000088;z-index:2}
+.card-phase-badge{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:3px;background:#05131ee8;border:1px solid #4ee5ff;border-radius:8px;padding:3px 7px;font:700 12px 'Barlow Condensed',sans-serif;color:#7ce9e2;box-shadow:0 4px 12px #00000088;z-index:2}
+.class-tag{display:inline-flex;align-items:center;gap:4px;font:700 11px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;border:1px solid currentColor}
+
+/* Primary Combat HUD: 4 Core Stat Gauges */
+.card-core-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 6px}
+.stat-gauge{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#081722;border:1px solid #233f4d;border-radius:9px;padding:6px 2px;transition:border-color .15s}
+.stat-gauge small{font:700 9px 'DM Sans',sans-serif;letter-spacing:.08em;color:#8ea9b3;margin-bottom:2px}
+.stat-gauge b{font:700 18px/1 'Barlow Condensed',sans-serif}
+.stat-gauge .gauge-icon{font-size:13px;line-height:1}
+
+.stat-atk{border-color:#5c2424;background:linear-gradient(180deg,#241014,#0e1822)}.stat-atk b{color:#ff6b7a}.stat-atk small{color:#ff9fa8}
+.stat-hp{border-color:#1c5332;background:linear-gradient(180deg,#0a2416,#0e1822)}.stat-hp b{color:#49e68c}.stat-hp small{color:#8cf0b7}
+.stat-ap{border-color:#1c4d5e;background:linear-gradient(180deg,#0a202b,#0e1822)}.stat-ap b{color:#42d9ff}.stat-ap small{color:#8ee7ff}
+.stat-ep{border-color:#5a4918;background:linear-gradient(180deg,#2b2007,#0e1822)}.stat-ep b{color:#ffcb52}.stat-ep small{color:#ffe494}
+
+.card-sub-stats{display:flex;justify-content:space-between;align-items:center;gap:4px;background:#08131d;border:1px solid #1f3642;border-radius:7px;padding:5px 8px;margin-bottom:8px;font-size:10px;color:#9ab5be}
+.sub-stat{display:inline-flex;align-items:center;gap:3px}.sub-stat b{color:#edf6f5}
+
+.card-abilities{display:grid;gap:6px;margin-bottom:8px}
+.ability-block{background:#0b1b24;border:1px solid #23404c;border-radius:8px;padding:7px 9px;font-size:11px}
+.ability-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.ability-title{color:#ffcb77;font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.04em}
+.ep-chip{background:#2a200a;border:1px solid #755b1f;color:#ffd978;border-radius:4px;padding:2px 5px;font:700 10px 'Barlow Condensed',sans-serif}
+.ability-text{margin:0;color:#c0d5d7;line-height:1.4}
+
+/* Mini Battlefield Unit Plates */
+.mini,.pvp-unit{position:relative;display:flex;flex-direction:column;padding:4px!important;border-radius:9px;border:1px solid #294752;background:linear-gradient(165deg,#132731,#0a171f);transition:transform .18s,border-color .18s,box-shadow .18s;overflow:hidden;text-align:left}
+.mini:hover,.pvp-unit:hover{border-color:#539ca4;transform:translateY(-2px)}
+.mini-art-wrap{position:relative;width:100%;overflow:hidden;border-radius:6px}
+.mini-badge-row{position:absolute;top:3px;left:3px;right:3px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:2}
+.mini-phase-pip{background:#040f16ee;border:1px solid #366570;color:#78e5dc;border-radius:4px;padding:1px 4px;font:700 9px 'Barlow Condensed',sans-serif}
+.mini-ready-pip{border-radius:4px;padding:1px 4px;font:700 8px 'DM Sans',sans-serif;letter-spacing:.04em}
+.pip-ready{background:#0f382be0;border:1px solid #3be799;color:#7affc0}
+.pip-used{background:#2b1a1ae0;border:1px solid #753b3b;color:#d19d9d}
+.mini-drone-pip{background:#092534e0;border:1px solid #3ec7e8;color:#9bf0ff;border-radius:4px;padding:1px 4px;font:700 8px 'DM Sans',sans-serif}
+
+.mini-header{display:flex;align-items:center;gap:4px;padding:4px 2px 2px;min-width:0}
+.mini-class-dot{width:6px;height:6px;border-radius:50%;background:var(--cls-color,#4ee5ff);flex-shrink:0}
+.mini .mname,.pvp-unit b{font:700 12px/1.2 'Barlow Condensed',sans-serif;color:#f3f9f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0!important;margin:0;letter-spacing:.02em}
+
+.mini-stat-cluster{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:3px 0 2px}
+.mini-stat-badge{display:flex;align-items:center;justify-content:center;gap:2px;background:#06131c;border:1px solid #1d3640;border-radius:5px;padding:2px 1px;font-size:9px}
+.mini-stat-atk{border-color:#4d2424;color:#ff8795}.mini-stat-atk .stat-val.buffed{color:#ffe066;text-shadow:0 0 6px #ffd700aa}
+.mini-stat-ap{border-color:#1b4452;color:#5de2ff}.mini-stat-ap.shield-depleted{color:#6c8289;border-color:#1c2d33}
+.mini-stat-ep{border-color:#4d401a;color:#ffcf5c}
+.mini-stat-badge b{font:700 12px/1 'Barlow Condensed',sans-serif}
+
+.mini-hp-container{display:flex;flex-direction:column;gap:1px;margin:2px 0 3px}
+.mini-hp-bar{height:5px;background:#061017;border-radius:3px;overflow:hidden;border:1px solid #1a323d}
+.mini-hp-fill{height:100%;transition:width .35s ease-out,background-color .35s}
+.hp-healthy{background:linear-gradient(90deg,#20b259,#3ceb83);box-shadow:0 0 6px #2ecc7166}
+.hp-warning{background:linear-gradient(90deg,#e67e22,#f39c12);box-shadow:0 0 6px #f39c1266}
+.hp-danger{background:linear-gradient(90deg,#c0392b,#e74c3c);box-shadow:0 0 8px #e74c3caa;animation:pulse-danger .8s infinite alternate}
+@keyframes pulse-danger{0%{opacity:.75}100%{opacity:1}}
+.mini-hp-text{display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#a3bdc2;padding:0 1px}
+.mini-hp-text b{color:#ffffff}
+
+.mini-statuses{display:flex;flex-wrap:wrap;gap:2px;margin-top:2px}
+.mini-status-chip{font:700 8px 'DM Sans',sans-serif;padding:1px 3px;border-radius:3px;letter-spacing:.02em}
+.status-stunned{background:#301e4a;border:1px solid #9b59b6;color:#e2afff;animation:pulse-status .6s infinite alternate}
+.status-corroded{background:#233b16;border:1px solid #7cb342;color:#c5f58c}
+.status-slowed{background:#112a3d;border:1px solid #2980b9;color:#8ad4ff}
+.status-armor{background:#0e333b;border:1px solid #16a085;color:#6bf7dc}
+.status-buff{background:#382d0d;border:1px solid #f1c40f;color:#ffe87a}
+@keyframes pulse-status{0%{opacity:.6}100%{opacity:1}}
+
+/* Attacker Action & Strike Animations */
+@keyframes attacker-strike-up{
+  0%{transform:translateY(0) scale(1)}
+  30%{transform:translateY(-18px) scale(1.08);filter:brightness(1.7);box-shadow:0 0 25px var(--fx-color,#4ee5ff);z-index:6}
+  65%{transform:translateY(-6px) scale(1.03)}
+  100%{transform:translateY(0) scale(1)}
+}
+.mini.fx-lunge-up,.pvp-unit.fx-lunge-up{animation:attacker-strike-up .52s cubic-bezier(.2,.8,.3,1) both!important;z-index:6;position:relative}
+
+@keyframes attacker-strike-down{
+  0%{transform:translateY(0) scale(1)}
+  30%{transform:translateY(18px) scale(1.08);filter:brightness(1.7);box-shadow:0 0 25px var(--fx-color,#ff526a);z-index:6}
+  65%{transform:translateY(6px) scale(1.03)}
+  100%{transform:translateY(0) scale(1)}
+}
+.mini.fx-lunge-down,.pvp-unit.fx-lunge-down{animation:attacker-strike-down .52s cubic-bezier(.2,.8,.3,1) both!important;z-index:6;position:relative}
+
+@keyframes attacker-surge{
+  0%{transform:scale(1)}
+  35%{transform:scale(1.12);filter:brightness(1.8) drop-shadow(0 0 16px var(--fx-color,#ffe46a));z-index:6}
+  70%{transform:scale(1.04)}
+  100%{transform:scale(1)}
+}
+.mini.fx-surge,.pvp-unit.fx-surge{animation:attacker-surge .55s ease-out both!important;z-index:6;position:relative}
+
+/* Battlefield Micro-Shake */
+@keyframes board-micro-shake{
+  0%{transform:translate(0,0)}
+  20%{transform:translate(-3px,2px)}
+  40%{transform:translate(3px,-2px)}
+  60%{transform:translate(-2px,1px)}
+  80%{transform:translate(2px,-1px)}
+  100%{transform:translate(0,0)}
+}
+.fx-board-shake{animation:board-micro-shake .3s cubic-bezier(.36,.07,.19,.97) both!important}
+
+/* Ability Activation Callout Banner */
+.fx-ability-banner{
+  position:absolute;
+  top:12px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  padding:8px 18px;
+  background:linear-gradient(135deg,#0a1b26f5,#102c3cf5);
+  border:2px solid var(--fx-color,#ffd200);
+  border-radius:12px;
+  box-shadow:0 0 35px color-mix(in srgb,var(--fx-color,#ffd200) 45%,transparent),0 12px 28px #000000a6;
+  color:#f2faff;
+  z-index:25;
+  animation:banner-appear .75s cubic-bezier(.16,1,.3,1) both;
+  pointer-events:none;
+  max-width:min(90%,420px);
+  text-align:center;
+}
+.fx-ability-kicker{font:700 9px 'DM Sans',sans-serif;letter-spacing:.18em;color:var(--fx-color,#ffd200);text-transform:uppercase}
+.fx-ability-title{font:700 18px 'Barlow Condensed',sans-serif;letter-spacing:.04em;color:#ffffff;text-shadow:0 0 12px var(--fx-color,#ffd200)}
+.fx-ability-desc{font-size:11px;color:#b2d3dc;line-height:1.3}
+
+@keyframes banner-appear{
+  0%{opacity:0;transform:translate(-50%,-16px) scale(.9)}
+  25%{opacity:1;transform:translate(-50%,0) scale(1.03)}
+  75%{opacity:1;transform:translate(-50%,0) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-12px) scale(.95)}
+}
+
+/* Enhanced Projectile with energetic beam */
+.fx-projectile{
+  position:absolute;
+  z-index:22;
+  pointer-events:none;
+  animation:projectile-fly .25s linear both;
+  display:flex;
+  align-items:center;
+  transform-origin:0 50%;
+}
+.fx-proj-trail{
+  width:var(--dist,80px);
+  height:4px;
+  background:linear-gradient(90deg,transparent,var(--fx-color,#4ee5ff));
+  border-radius:4px;
+  filter:blur(1px);
+  box-shadow:0 0 10px var(--fx-color,#4ee5ff);
+}
+.fx-proj-head{
+  font-size:26px;
+  line-height:1;
+  color:var(--fx-color,#4ee5ff);
+  text-shadow:0 0 16px var(--fx-color,#4ee5ff);
+  margin-left:-8px;
+}
+@keyframes projectile-fly{
+  0%{opacity:0;transform:translate(0,0) scale(.6)}
+  20%{opacity:1}
+  100%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1.2)}
+}
+
+/* Floating Combat Text (FCT) */
+.fx-fct-group{
+  position:absolute;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  z-index:28;
+}
+.fct-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:4px 10px;
+  border-radius:8px;
+  font:700 14px 'Barlow Condensed',sans-serif;
+  letter-spacing:.03em;
+  box-shadow:0 6px 18px #00000099;
+  white-space:nowrap;
+  animation:fct-rise-pop .72s cubic-bezier(.16,1,.3,1) both;
+}
+.fct-ap{background:#04212eeb;border:1px solid #38bdf8;color:#7dd3fc;text-shadow:0 0 8px #38bdf8aa;animation-delay:0ms}
+.fct-hp{background:#2e0b12eb;border:1px solid #ff4d6d;color:#ff85a1;text-shadow:0 0 10px #ff4d6daa;animation-delay:60ms;font-size:16px}
+.fct-break{background:#3b2d07eb;border:1px solid #fbbf24;color:#fde047;text-shadow:0 0 10px #fbbf24aa;animation-delay:100ms}
+.fct-blocked{background:#1e293beb;border:1px solid #94a3b8;color:#cbd5e1;animation-delay:0ms}
+.fct-heal{background:#052e1beb;border:1px solid #34d399;color:#6ee7b7;text-shadow:0 0 8px #34d399aa}
+.fct-buff{background:#312607eb;border:1px solid #f59e0b;color:#fcd34d;text-shadow:0 0 8px #f59e0baa}
+.fct-status{background:#2a1147eb;border:1px solid #c084fc;color:#e9d5ff;text-shadow:0 0 8px #c084fcaa}
+.fct-destroy{background:#450a0aeb;border:2px solid #ef4444;color:#fca5a5;font-size:17px;text-shadow:0 0 14px #ef4444aa;animation-delay:120ms}
+.fct-default{background:#07151eea;border:1px solid var(--fx-color,#4ee5ff);color:#ffffff;text-shadow:0 0 8px var(--fx-color,#4ee5ff)}
+
+@keyframes fct-rise-pop{
+  0%{opacity:0;transform:translateY(12px) scale(.75)}
+  25%{opacity:1;transform:translateY(-4px) scale(1.15)}
+  45%{transform:translateY(-8px) scale(1)}
+  80%{opacity:1}
+  100%{opacity:0;transform:translateY(-30px) scale(.92)}
+}
+
+/* Action HUD Card Enhancements */
+.hud-unit-summary{display:flex;align-items:center;gap:12px;margin:8px 0 14px;padding:8px 12px;background:#091a24;border:1px solid #23434f;border-radius:10px}
+.hud-unit-stats{display:flex;gap:8px;flex-wrap:wrap}
+.hud-unit-pill{font:700 12px 'Barlow Condensed',sans-serif;padding:3px 7px;border-radius:6px;border:1px solid currentColor}
+.hud-action-ability{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:8px 12px!important}
+.hud-action-ability small{font-size:10px;font-weight:400;color:#9bb5bd;line-height:1.2}
+
+@media(prefers-reduced-motion:reduce){
+  .fx-lunge-up,.fx-lunge-down,.fx-surge,.mech-hit,.fx-board-shake,.fx-projectile,.fct-pill,.fx-ability-banner{
+    animation:none!important;
+    transition:none!important;
+  }
+}
