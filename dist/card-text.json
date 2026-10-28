@@ -1,0 +1,1459 @@
+{
+ "verified": "2026-10-28",
+ "source": "docs/cards/verified-card-text.md",
+ "cards": [
+  {
+   "group": "mech",
+   "name": "Absol",
+   "header": "Absol — Shadow — art 7/8/7/8/4/3 — **STAT≠** (js 6/6/4/5/4/2)",
+   "abilities": [
+    {
+     "name": "Precognitive Shield",
+     "badge": "badge 2, Passive",
+     "text": "Absol can never be surprised by a higher-Phase attack. Once per turn, if an attack of any kind would reduce Absol's HP, this Mech immediately shifts down one Speed Phase (to a minimum of Phase 1) before damage is calculated, potentially nullifying the attack based on its original Targeting Range."
+    },
+    {
+     "name": "Unavoidable Disaster",
+     "badge": "badge 4, Active, Costs 4 EP",
+     "text": "Target 1 enemy Mech on the battlefield, regardless of Speed Phase. Deal 4 damage to that target's HP directly, ignoring Armor. If this Mech is at Phase 1, it may attack an additional time this round, targeting any Mech within 1 Speed Phase of itself (even if already attacked by another Mech). This additional attack deals its standard ATK damage. This ability cannot be used in consecutive rounds."
+    }
+   ],
+   "artStats": {
+    "atk": 7,
+    "hp": 8,
+    "ap": 7,
+    "ep": 8,
+    "sp": 4,
+    "speed": 3
+   },
+   "id": "asset-absol",
+   "jsClass": "Shadow",
+   "statsMatchJs": true,
+   "artClass": "Shadow"
+  },
+  {
+   "group": "mech",
+   "name": "Articuno",
+   "header": "Articuno — Arctic — art 7/9/7/4/5/3 — matches js",
+   "abilities": [
+    {
+     "name": "Absolute Zero Flurry",
+     "badge": "badge 8 EP",
+     "text": "Spend 1 EP to freeze up to 2 target mechs in the same speed phase as Articuno for 1 round. While frozen, targeted mechs cannot attack, and their Armor Points are reduced to 0 for that round.",
+     "note": "**badge 8 vs text 1 (R-001)**"
+    },
+    {
+     "name": "Eternal Ice Blizzard",
+     "badge": "badge 4 EP",
+     "text": "Spend 3 EP to create a massive blizzard. Choose up to 2 target mechs in your current Speed Phase. Deal 5 damage to each. Affected mechs have their Speed Phase reduced by 1 for 3 rounds.",
+     "note": "**badge 4 vs text 3 (R-002)**"
+    }
+   ],
+   "artStats": {
+    "atk": 7,
+    "hp": 9,
+    "ap": 7,
+    "ep": 4,
+    "sp": 5,
+    "speed": 3
+   },
+   "id": "asset-articuno",
+   "jsClass": "Arctic",
+   "statsMatchJs": true,
+   "artClass": "Arctic",
+   "flavor": "A legendary avian mech that controls the frost with its crystalline wings. When it flies, it is said that deep snow is sure to fall."
+  },
+  {
+   "group": "mech",
+   "name": "Beedrill",
+   "header": "Beedrill — Insect — art 5/4/4/3/2/1 — matches js",
+   "abilities": [
+    {
+     "name": "Twin-Stinger Barrage",
+     "badge": "badge 2 EP",
+     "text": "Deals 2 hits of ATK damage. For each hit, the target Mech gains 1 Toxin Token. If the target has 3 or more Toxin Tokens, this ability deals an additional 3 damage!"
+    },
+    {
+     "name": "Toxic Rear-Barb Strike",
+     "badge": "badge 3 EP",
+     "text": "Target 1 Mech in a Speed Phase adjacent to this Mech. Deals double ATK damage and applies 3 Toxin Tokens. Remove this Mech from the Battlefield and redeploy it during your next turn's Setup Phase."
+    }
+   ],
+   "artStats": {
+    "atk": 5,
+    "hp": 4,
+    "ap": 4,
+    "ep": 3,
+    "sp": 2,
+    "speed": 1
+   },
+   "id": "asset-beedrill",
+   "jsClass": "Insect",
+   "statsMatchJs": true,
+   "artClass": "Insect"
+  },
+  {
+   "group": "mech",
+   "name": "Blastoise",
+   "header": "Blastoise — Aqua — art 6/6/10/8/8/4 — **STAT≠** (js 7/9/3/3/3/3)",
+   "abilities": [
+    {
+     "name": "Ability 1: Hydro-Sonic Pressurized Barrage & Drench Protocol",
+     "badge": "badge 7 EP",
+     "text": "(Action) Deal 4 ATK damage to a primary target, and 2 ATK damage to each enemy in its flanking speed phases. The primary target is afflicted with the DRENCHED status condition. Overdrive: Can repeat the primary target damage for +2 EP."
+    },
+    {
+     "name": "Ability 2: Aqua-Shell Fortress & Cannon Synergy",
+     "badge": "badge 6 EP",
+     "text": "(Action) This Mech gains +4 AP and draws a support card. While this Mech has AP, all attacks it makes deal +1 damage. If this Mech loses all AP, remove this effect and it deals 2 unblockable damage to one enemy within Range."
+    }
+   ],
+   "artStats": {
+    "atk": 6,
+    "hp": 6,
+    "ap": 10,
+    "ep": 8,
+    "sp": 8,
+    "speed": 4
+   },
+   "id": "asset-blastoise",
+   "jsClass": "Aqua",
+   "statsMatchJs": true,
+   "artClass": "Aqua"
+  },
+  {
+   "group": "mech",
+   "name": "Blaziken",
+   "header": "Blaziken — Pyro — art 8/7/6/6/5/2 — **STAT≠** (js 7/7/3/3/3/2)",
+   "abilities": [
+    {
+     "name": "Blazing Combat",
+     "badge": "badge 3 EP",
+     "text": "Deal 2 damage to each enemy within range. If this mech has 3 or more Armor Points, this attack gains +2 ATK and ignores 1 Armor Point from each target. (Cost: 3 EP)"
+    },
+    {
+     "name": "Overheat Acceleration",
+     "badge": "badge 5 EP",
+     "text": "This mech gains +2 Speed Phase and +2 ATK until the end of the round. If this mech defeats an enemy, it may move up to 2 Speed Phases. (Cost: 5 EP)"
+    }
+   ],
+   "artStats": {
+    "atk": 8,
+    "hp": 7,
+    "ap": 6,
+    "ep": 6,
+    "sp": 5,
+    "speed": 2
+   },
+   "id": "asset-blaziken",
+   "jsClass": "Pyro",
+   "statsMatchJs": true,
+   "artClass": "Pyro"
+  },
+  {
+   "group": "mech",
+   "name": "Breloom",
+   "header": "Breloom — Combat — art 4/7/6/5/3/3 — matches js (implemented)",
+   "abilities": [
+    {
+     "name": "Spore Launcher",
+     "badge": "badge 2 EP",
+     "text": "Deal 2 ATK damage to the target. If the target is within 1 Speed Phase of this mech, reduce its ATK by 1 until the end of the round."
+    },
+    {
+     "name": "Mushroom Stomp",
+     "badge": "badge 3 EP",
+     "text": "Deal 4 ATK damage to the target. If this attack defeats the target, restore 2 HP to this mech."
+    }
+   ],
+   "artStats": {
+    "atk": 4,
+    "hp": 7,
+    "ap": 6,
+    "ep": 5,
+    "sp": 3,
+    "speed": 3
+   },
+   "id": "asset-breloom",
+   "jsClass": "Combat",
+   "statsMatchJs": true,
+   "artClass": "Combat"
+  },
+  {
+   "group": "mech",
+   "name": "Charizard",
+   "header": "Charizard — Pyro — art 8/8/6/7/8/3 — **STAT≠** (js 8/8/5/6/4/2)",
+   "abilities": [
+    {
+     "name": "Draconic Inferno",
+     "badge": "badge 3 EP",
+     "text": "Deal 2 damage to each enemy within range. If this mech has at least 1 Energy Point, the damage dealt is increased by 1 for each Energy Point spent. (Cost: 3 EP)"
+    },
+    {
+     "name": "Sky Reign Blitz",
+     "badge": "badge 6 EP",
+     "text": "Once per turn, you may move this mech up to 2 Speed Phases forward. While in the same Speed Phase as the target, this mech gains +2 ATK and +2 HP. (Cost: 6 EP)"
+    }
+   ],
+   "artStats": {
+    "atk": 8,
+    "hp": 8,
+    "ap": 6,
+    "ep": 7,
+    "sp": 8,
+    "speed": 3
+   },
+   "id": "asset-charizard",
+   "jsClass": "Pyro",
+   "statsMatchJs": true,
+   "artClass": "Pyro"
+  },
+  {
+   "group": "mech",
+   "name": "Chien Pao",
+   "header": "Chien Pao — Arctic — art 6/7/8/3/0/1 — matches js",
+   "abilities": [
+    {
+     "name": "Avalanche Leap",
+     "badge": "badge 1 EP",
+     "text": "Once per round, Chien Pao may change its Speed Phase by 1 (up or down). If this ability is used to move to Phase 1, it gains +2 ATK for this round."
+    },
+    {
+     "name": "Snowstorm Ambush",
+     "badge": "badge 3 EP",
+     "text": "Deal 5 damage to target Mech within your current Speed Phase range. If the target has lower AP than your ATK, it becomes 'Frozen' (cannot attack next round)."
+    }
+   ],
+   "artStats": {
+    "atk": 6,
+    "hp": 7,
+    "ap": 8,
+    "ep": 3,
+    "sp": 0,
+    "speed": 1
+   },
+   "id": "asset-chien-pao",
+   "jsClass": "Arctic",
+   "statsMatchJs": true,
+   "artClass": "Arctic",
+   "flavor": "This Mech Control 100 tons of fallen snow. It plays around innocently by leaping in and out of avalanches it has caused."
+  },
+  {
+   "group": "mech",
+   "name": "Decidueye",
+   "header": "Decidueye — Shadow — art 6/8/7/5/4/3 — **STAT≠** (js 7/7/2/4/3/2; js class Aerial vs art Shadow)",
+   "abilities": [
+    {
+     "name": "Shadow Archer",
+     "badge": "badge 3, Passive",
+     "text": "This Mech gains +1 ATK for each enemy Mech that has attacked already until the end of the round. While the Mech is in the Frontline (Phase 1), it cannot be targeted by attacks from Mechs that are in a faster Speed Phase (Phase 0 and lower)."
+    },
+    {
+     "name": "Long Range Shot",
+     "badge": "badge 2, Active",
+     "text": "Choose 1 enemy Mech within 3 Speed Phases and deal 2 ATK damage. This attack ignores enemy Armor."
+    }
+   ],
+   "artStats": {
+    "atk": 6,
+    "hp": 8,
+    "ap": 7,
+    "ep": 5,
+    "sp": 4,
+    "speed": 3
+   },
+   "id": "asset-decidueye",
+   "jsClass": "Shadow",
+   "statsMatchJs": true,
+   "artClass": "Shadow"
+  },
+  {
+   "group": "mech",
+   "name": "Deoxys",
+   "header": "Deoxys — Cosmic — art 5/8/5/7/5/2 — matches js",
+   "abilities": [
+    {
+     "name": "DNA Overcharge",
+     "badge": "badge 5 EP",
+     "text": "Consume 5 EP to gain DNA OVERCHARGE for this round. While DNA OVERCHARGE is active, add +2 ATK, and all damage from this mech to enemy Armor and HP is doubled. At the end of the round, take 3 AP and 3 HP damage as the DNA destabilizes."
+    },
+    {
+     "name": "Quantum Reconstruction",
+     "badge": "badge 5 EP",
+     "text": "Choose and immediately gain one of the following forms. Defense Form: +4 HP +4 AP −2 ATK −2 SpPh. Attack Form: +5 ATK +1 EP −1 HP −1 AP −3 SP. Speed Form: +2 SpPh (+2 ATK) −2 HP −2 AP."
+    }
+   ],
+   "artStats": {
+    "atk": 5,
+    "hp": 8,
+    "ap": 5,
+    "ep": 7,
+    "sp": 5,
+    "speed": 2
+   },
+   "id": "asset-deoxys",
+   "jsClass": "Cosmic",
+   "statsMatchJs": true,
+   "artClass": "Cosmic"
+  },
+  {
+   "group": "mech",
+   "name": "Dragonite",
+   "header": "Dragonite — Draconic — art 7/9/8/4/3/1 — matches js",
+   "abilities": [
+    {
+     "name": "Oceanic Rescue Beacon",
+     "badge": "badge 2 EP",
+     "text": "When a friendly or enemy Mech within your Speed Phase is attacked, you may choose to take the damage for that Mech instead, using your Armor Points. Gain 2 Scrap Points if successful."
+    },
+    {
+     "name": "Draconic Acceleration",
+     "badge": "badge 3 EP",
+     "text": "Once per round, you may pay 3 Energy Points to change this Mech's Speed Phase to any other Phase (0 to 5) for the remainder of the round.",
+     "note": "Phase 0 does not exist (R-005)"
+    }
+   ],
+   "artStats": {
+    "atk": 7,
+    "hp": 9,
+    "ap": 8,
+    "ep": 4,
+    "sp": 3,
+    "speed": 1
+   },
+   "id": "asset-dragonite",
+   "jsClass": "Draconic",
+   "statsMatchJs": true,
+   "artClass": "Draconic"
+  },
+  {
+   "group": "mech",
+   "name": "Drapion",
+   "header": "Drapion — Toxic — art 6/7/6/4/5/3 — **STAT≠** HP, SP (js 6/8/6/4/3/3)",
+   "abilities": [
+    {
+     "name": "Poisoned Strike",
+     "badge": "badge 3 EP",
+     "text": "Deals damage to the target and applies a Toxic effect. The target loses 1 Armor and 1 Heart Point at the start of its next 2 turns (cannot reduce below 1)."
+    },
+    {
+     "name": "Ambush from the Abyss",
+     "badge": "badge 2 EP",
+     "text": "If this mech is in a lower Speed Phase than the target, it can move 1 Speed Phase and immediately make an attack. If the attack defeats the target, gain 1 Scrap Point."
+    }
+   ],
+   "artStats": {
+    "atk": 6,
+    "hp": 7,
+    "ap": 6,
+    "ep": 4,
+    "sp": 5,
+    "speed": 3
+   },
+   "id": "asset-drapion",
+   "jsClass": "Toxic",
+   "statsMatchJs": true,
+   "artClass": "Toxic"
+  },
+  {
+   "group": "mech",
+   "name": "Empoleon",
+   "header": "Empoleon — Aqua — art 6/8/8/4/6/3 — **STAT≠** (js 7/8/6/5/4/3)",
+   "abilities": [
+    {
+     "name": "Ability 1: Aqua Accel Slice",
+     "badge": "no badge number; text cost 2 EP",
+     "text": "(Action) Spend 2 EP. Accelerate Empoleon by 1 Speed Phase. Deal 3 ATK damage to an enemy unit in your new Speed Phase."
+    },
+    {
+     "name": "Ability 2: Steel Surge Emblem",
+     "badge": "no badge number; text cost 3 EP",
+     "text": "(Action) Spend 3 EP. Restore 2 AP to Empoleon and deal 3 ATK damage to an enemy unit in an adjacent or lower Speed Phase."
+    }
+   ],
+   "artStats": {
+    "atk": 6,
+    "hp": 8,
+    "ap": 8,
+    "ep": 4,
+    "sp": 6,
+    "speed": 3
+   },
+   "id": "asset-empoleon",
+   "jsClass": "Aqua",
+   "statsMatchJs": true,
+   "artClass": "Aqua"
+  },
+  {
+   "group": "mech",
+   "name": "Gardevoir",
+   "header": "Gardevoir — Cosmic — art 9/8/8/8/6/3 — **STAT≠** (js 6/7/5/7/4/3)",
+   "abilities": [
+    {
+     "name": "Black Hole Creation",
+     "badge": "badge 2 EP",
+     "text": "Spend 2 EP to pull any target enemy Mech into Gardevoir's current Speed Phase and deal 2 ATK damage, bypassing AP."
+    },
+    {
+     "name": "Guardian Presence",
+     "badge": "badge 3 EP",
+     "text": "Until the end of the round, this Mech and all allied Mechs within the same Speed Phase gain +2 AP and cannot be lowered below 1 HP by enemy abilities."
+    }
+   ],
+   "artStats": {
+    "atk": 9,
+    "hp": 8,
+    "ap": 8,
+    "ep": 8,
+    "sp": 6,
+    "speed": 3
+   },
+   "id": "asset-gardevoir",
+   "jsClass": "Cosmic",
+   "statsMatchJs": true,
+   "artClass": "Cosmic"
+  },
+  {
+   "group": "mech",
+   "name": "Glaceon",
+   "header": "Glaceon — Arctic — art 4/6/6/5/3/3 — matches js",
+   "abilities": [
+    {
+     "name": "Sub-Zero Precision Lance",
+     "badge": "badge 3 EP",
+     "text": "Activate: Deals 4 direct damage to an opposing Mech. Target is then Frozen for 1 turn."
+    },
+    {
+     "name": "Frost-Guard Barrier",
+     "badge": "badge 2 EP",
+     "text": "Activate: When this Mech takes damage, you may spend up to 2 Energy Points to reduce the incoming damage by 1 per point spent (max reduction 2). This unit is immune to all status conditions while the Barrier is active."
+    }
+   ],
+   "artStats": {
+    "atk": 4,
+    "hp": 6,
+    "ap": 6,
+    "ep": 5,
+    "sp": 3,
+    "speed": 3
+   },
+   "id": "asset-glaceon",
+   "jsClass": "Arctic",
+   "statsMatchJs": true,
+   "artClass": "Arctic"
+  },
+  {
+   "group": "mech",
+   "name": "Goodra",
+   "header": "Goodra — Draconic — art 6/10/7/5/4/4 — matches js",
+   "abilities": [
+    {
+     "name": "Slime Coating — Active Ability",
+     "badge": "badge 2 EP",
+     "text": "When Goodra or an adjacent friendly Mech takes damage, you may pay 2 Energy Points. For the next two attacks, reduce all damage taken by 1, and the attacker receives 1 stack of the Corrosion status effect."
+    },
+    {
+     "name": "Toxic Deluge — Active Ability",
+     "badge": "badge 3 EP",
+     "text": "Once per round, you may pay 3 Energy Points to place a Toxic Zone token in an adjacent square. Any Mech entering or ending its turn in a square with this taken takes 2 ATK damage (ignores Armor).",
+     "note": "\"adjacent square\" has no digital equivalent (R-006)"
+    }
+   ],
+   "artStats": {
+    "atk": 6,
+    "hp": 10,
+    "ap": 7,
+    "ep": 5,
+    "sp": 4,
+    "speed": 4
+   },
+   "id": "asset-goodra",
+   "jsClass": "Draconic",
+   "statsMatchJs": true,
+   "artClass": "Draconic"
+  },
+  {
+   "group": "mech",
+   "name": "Greninja",
+   "header": "Greninja — Aqua — art 5/10/4/8/6/1 — matches js",
+   "abilities": [
+    {
+     "name": "Ability 1 (Attack): 'Hidden Senses'",
+     "badge": "badge 1, text \"EP Cost: 1 EP\"",
+     "text": "(Continuous) Greninja can target mechs in any Speed Phase. Greninja cannot be targeted by Mechs that have not attacked it during the current turn."
+    },
+    {
+     "name": "Ability 2 (Attack): 'Compressed Water Shuriken'",
+     "badge": "badge 2, text \"EP Cost: 3 EP\"",
+     "text": "Deal ATK +2 damage to a target Mech in your range. If the target has 0 Armor Points, deal 2 additional damage directly to Heart Points.",
+     "note": "**badge 2 vs text 3 (R-003)**; Ability 1 \"cannot be targeted by Mechs that have not attacked it\" is circular (R-007)"
+    }
+   ],
+   "artStats": {
+    "atk": 5,
+    "hp": 10,
+    "ap": 4,
+    "ep": 8,
+    "sp": 6,
+    "speed": 1
+   },
+   "id": "asset-greninja",
+   "jsClass": "Aqua",
+   "statsMatchJs": true,
+   "artClass": "Aqua"
+  },
+  {
+   "group": "mech",
+   "name": "Heracross",
+   "header": "Heracross — Insect — art 6/6/7/5/3/3 — matches js",
+   "abilities": [
+    {
+     "name": "Overcharge Thrust",
+     "badge": "badge 2 EP",
+     "text": "Spend 2 EP. Add +2 ATK and +1 SPEED for this round. Take 1 Heart Point damage at the end of the round."
+    },
+    {
+     "name": "Scarab Shield Breaker",
+     "badge": "badge 3 EP",
+     "text": "Spend 3 EP. Deal ATK damage equal to this mech's current Heart Point value. After damage is dealt, reduce this mech's Heart Point value by 1."
+    }
+   ],
+   "artStats": {
+    "atk": 6,
+    "hp": 6,
+    "ap": 7,
+    "ep": 5,
+    "sp": 3,
+    "speed": 3
+   },
+   "id": "asset-heracross",
+   "jsClass": "Insect",
+   "statsMatchJs": true,
+   "artClass": "Insect"
+  },
+  {
+   "group": "mech",
+   "name": "Hitmonchan",
+   "header": "Hitmonchan — Combat — art 5/6/4/3/2/2 — matches js",
+   "abilities": [
+    {
+     "name": "Pulse Punch Blitz",
+     "badge": "badge 2 EP",
+     "text": "Once per round, when this Mech performs an Attack, it can target an additional enemy Mech within targeting range. Both targets receive damage from the attack."
+    },
+    {
+     "name": "Undispleted Fist",
+     "badge": "badge 3 EP",
+     "text": "Once per round, after making a successful Attack, you may immediately restore 2 of this Mech's Armor Points.",
+     "note": "title as printed; likely \"Undisputed\""
+    }
+   ],
+   "artStats": {
+    "atk": 5,
+    "hp": 6,
+    "ap": 4,
+    "ep": 3,
+    "sp": 2,
+    "speed": 2
+   },
+   "id": "asset-hitmonchan",
+   "jsClass": "Combat",
+   "statsMatchJs": true,
+   "artClass": "Combat"
+  },
+  {
+   "group": "mech",
+   "name": "Hitmonlee",
+   "header": "Hitmonlee — Combat — art 6/8/5/4/3/2 — matches js",
+   "abilities": [
+    {
+     "name": "Hyper Kick",
+     "badge": "badge 3 EP",
+     "text": "Once per round, after making a successful attack, you may move this Mech to adjacent Speed Phase without using a Speed modification action. If you do, it may perform an additional attack against a different target in its new Speed Phase."
+    },
+    {
+     "name": "Stretch Strike",
+     "badge": "badge 2 EP",
+     "text": "Once per round, when this Mech performs an Attack, you may increase its Attack Points (ATK) by 1. For this attack only, you may target an enemy Mech that is one Speed Phase further away than your normal targeting range."
+    }
+   ],
+   "artStats": {
+    "atk": 6,
+    "hp": 8,
+    "ap": 5,
+    "ep": 4,
+    "sp": 3,
+    "speed": 2
+   },
+   "id": "asset-hitmonlee",
+   "jsClass": "Combat",
+   "statsMatchJs": true,
+   "artClass": "Combat"
+  },
+  {
+   "group": "mech",
+   "name": "Ho-Oh",
+   "header": "Ho-Oh — Aerial — art 7/9/8/6/5/2 — matches js",
+   "abilities": [
+    {
+     "name": "Regenerative Plumage",
+     "badge": "no badge, passive",
+     "text": "This Mech restores 1 Heart Point at the start of each of your turns. As long as this Mech remains on the field, all other allied AERIAL-class Mechs are unaffected by negative status effects."
+    },
+    {
+     "name": "Rainbow Wing Overdrive",
+     "badge": "badge 3 EP",
+     "text": "All allied Mechs gain +1 ATK and +1 SpPh this round. If any allied Mech (including Ho-Oh) is destroyed, it is not placed in the Scrap Pile and instead has its HP set to 1. Limit one resurrection per Mech.",
+     "note": "last line is clipped by the meter row; \"Limit one resurrection per Mech\" is the legible tail (R-008)"
+    }
+   ],
+   "artStats": {
+    "atk": 7,
+    "hp": 9,
+    "ap": 8,
+    "ep": 6,
+    "sp": 5,
+    "speed": 2
+   },
+   "id": "asset-ho-oh",
+   "jsClass": "Aerial",
+   "statsMatchJs": true,
+   "artClass": "Aerial"
+  },
+  {
+   "group": "mech",
+   "name": "Infernape",
+   "header": "Infernape — Pyro — art 9/6/4/7/3/1 — matches js",
+   "abilities": [
+    {
+     "name": "Fist Flame Barrage",
+     "badge": "badge 3 EP",
+     "text": "Pay 3 Energy Points to change this Mech's next attack to target all enemy Mechs within its Targeting Range (current Speed Phase, plus one stage above and below). Each targeted Mech takes this Mech's base ATK -2. This damage ignores AP."
+    },
+    {
+     "name": "Blaze of Glory (Rage)",
+     "badge": "badge 5 EP",
+     "text": "If this Mech has 3 or less HP, its base ATK is permanently increased by +3, and all abilities require 1 less EP to activate. This bonus is removed if HP goes above 3.",
+     "note": "\"permanently\" vs \"removed if HP goes above 3\" contradict (R-009); badge 5 on a passive (R-010)"
+    }
+   ],
+   "artStats": {
+    "atk": 9,
+    "hp": 6,
+    "ap": 4,
+    "ep": 7,
+    "sp": 3,
+    "speed": 1
+   },
+   "id": "asset-infernape",
+   "jsClass": "Pyro",
+   "statsMatchJs": true,
+   "artClass": "Pyro"
+  },
+  {
+   "group": "mech",
+   "name": "Jolteon",
+   "header": "Jolteon — Lightning — art 5/5/5/8/5/1 — **STAT≠** (js 6/6/4/6/4/1)",
+   "abilities": [
+    {
+     "name": "Conductive Fur",
+     "badge": "badge 3, Passive",
+     "text": "This Mech is immune to forced Deceleration. When this Mech is targeted by a direct attack, deal 1 AP damage back to the attacker as recoiling electricity."
+    },
+    {
+     "name": "Volt-Charge Dash",
+     "badge": "badge 2",
+     "text": "Pay 2 EP: Accelerate this Mech by 1 Phase. This Mech may target units within 2 Speed Phases for this round only."
+    }
+   ],
+   "artStats": {
+    "atk": 5,
+    "hp": 5,
+    "ap": 5,
+    "ep": 8,
+    "sp": 5,
+    "speed": 1
+   },
+   "id": "asset-jolteon",
+   "jsClass": "Lightning",
+   "statsMatchJs": true,
+   "artClass": "Lightning"
+  },
+  {
+   "group": "mech",
+   "name": "Leafeon",
+   "header": "Leafeon — Plant — art 5/7/6/8/4/1 — matches js",
+   "abilities": [
+    {
+     "name": "Solar Regeneration",
+     "badge": "badge 4 EP",
+     "text": "While in sunny conditions, you may pay 4 Energy Points at the start of your turn. If paid, heal 2 Heart Points. This ability can heal above maximum HP (up to 9 total HP).",
+     "note": "\"sunny conditions\" has no digital equivalent (R-004)"
+    },
+    {
+     "name": "Eco-Blade Amplifier",
+     "badge": "badge 2 EP",
+     "text": "Pay 2 Energy Points. For the remainder of this round, this Mech's next attack inflicts 1 unblockable damage to the opponent's Heart Points and increases its Attack value by 3 if it has exactly 0 Armor Points."
+    }
+   ],
+   "artStats": {
+    "atk": 5,
+    "hp": 7,
+    "ap": 6,
+    "ep": 8,
+    "sp": 4,
+    "speed": 1
+   },
+   "id": "asset-leafeon",
+   "jsClass": "Plant",
+   "statsMatchJs": true,
+   "artClass": "Plant"
+  },
+  {
+   "group": "mech",
+   "name": "Lugia",
+   "header": "Lugia — Aerial — art 8/10/9/7/4/1 — matches js",
+   "abilities": [
+    {
+     "name": "Aero Blast",
+     "badge": "badge 3 EP",
+     "text": "Spend 3 EP. Deal ATK +2 damage. This attack ignores all Armor Points and hits Heart Points directly. If this mech is in Speed Phase 1, it may attack an additional time this round."
+    },
+    {
+     "name": "Tidal Shielding",
+     "badge": "badge 2 EP",
+     "text": "Spend 2 EP. Instantly restore up to 4 Armor Points. If Armor is full, apply this to Heart Points instead. While this shield is active, the mech is immune to status effects.",
+     "note": "\"Almor\" misprint on card"
+    }
+   ],
+   "artStats": {
+    "atk": 8,
+    "hp": 10,
+    "ap": 9,
+    "ep": 7,
+    "sp": 4,
+    "speed": 1
+   },
+   "id": "asset-lugia",
+   "jsClass": "Aerial",
+   "statsMatchJs": true,
+   "artClass": "Aerial"
+  },
+  {
+   "group": "mech",
+   "name": "Lycanroc",
+   "header": "Lycanroc — Beast — art 4/7/7/4/3/3 — **STAT≠** (js 7/6/4/4/3/2)",
+   "abilities": [
+    {
+     "name": "Midnight Pounce",
+     "badge": "EP 3",
+     "text": "If this Mech is in Speed Phase 1 or 2, it can target any enemy Mech within 2 Speed Phases (instead of 1). After the attack, this Mech gains +4 ATK."
+    },
+    {
+     "name": "Steadfast Hunter",
+     "badge": "EP 2",
+     "text": "When this Mech takes damage, you may reduce the damage by 1 (minimum 1). If you do, this Mech gains +1 AP and can make 1 additional attack this round (once per round)."
+    }
+   ],
+   "artStats": {
+    "atk": 4,
+    "hp": 7,
+    "ap": 7,
+    "ep": 4,
+    "sp": 3,
+    "speed": 3
+   },
+   "id": "asset-lycanroc",
+   "jsClass": "Beast",
+   "statsMatchJs": true,
+   "artClass": "Beast"
+  },
+  {
+   "group": "mech",
+   "name": "Manectric",
+   "header": "Manectric — Lightning — art 7/6/4/8/5/2 — matches js",
+   "abilities": [
+    {
+     "name": "Static Discharge",
+     "badge": "badge 4",
+     "text": "If this Mech would take Armor Point damage, you may instead pay 4 EP to deal 3 ATK damage to the attacking Mech. This effect triggers only once per round."
+    },
+    {
+     "name": "Thunderbolt Surge",
+     "badge": "badge 3",
+     "text": "Pay 3 Energy Points to choose an enemy Mech in targeting range. This attack ignores up to 4 Armor Points and deals 7 ATK. If this Mech has not moved this round, its Speed Phase is shifted to Phase 1 until the end of the next round."
+    }
+   ],
+   "artStats": {
+    "atk": 7,
+    "hp": 6,
+    "ap": 4,
+    "ep": 8,
+    "sp": 5,
+    "speed": 2
+   },
+   "id": "asset-manectric",
+   "jsClass": "Lightning",
+   "statsMatchJs": true,
+   "artClass": "Lightning"
+  },
+  {
+   "group": "mech",
+   "name": "Milotic",
+   "header": "Milotic — Aqua — art 7/9/8/4/3/2 — matches js",
+   "abilities": [
+    {
+     "name": "Hypnotic Majesty",
+     "badge": "badge 3 EP",
+     "text": "(3 EP) Choose an opposing Mech within Targetable Range. That Mech must skip its next Attack Phase and reduce its SP to 0 for 2 turns. If it already has 0 SP, it takes 1 point of Armor damage."
+    },
+    {
+     "name": "Chrono-Cleanse",
+     "badge": "badge 2 EP",
+     "text": "(2 EP) Cleanse all negative state modifiers and effect tokens from this Mech and all friendly Mechs within Targetable Range. This Mech's next ability cost is reduced by 1 EP. This action cannot be prevented."
+    }
+   ],
+   "artStats": {
+    "atk": 7,
+    "hp": 9,
+    "ap": 8,
+    "ep": 4,
+    "sp": 3,
+    "speed": 2
+   },
+   "id": "asset-milotic",
+   "jsClass": "Aqua",
+   "statsMatchJs": true,
+   "artClass": "Aqua"
+  },
+  {
+   "group": "mech",
+   "name": "Noivern",
+   "header": "Noivern — Draconic — art 6/7/6/5/3/3 — **STAT≠** (js 7/6/3/3/3/1)",
+   "abilities": [
+    {
+     "name": "Sonic Wave",
+     "badge": "badge 3 EP",
+     "text": "This Mech can target enemy Mechs within 2 Speed Phases of its current phase. Deal 3 ATK damage and, if the target is in the same Speed Phase, it cannot attack next round."
+    },
+    {
+     "name": "Sky Roost",
+     "badge": "badge 2 EP",
+     "text": "Once per round, you may move this Mech to a different Speed Phase. If you do, heal 2 HP and gain +2 ATK until the end of the round."
+    }
+   ],
+   "artStats": {
+    "atk": 6,
+    "hp": 7,
+    "ap": 6,
+    "ep": 5,
+    "sp": 3,
+    "speed": 3
+   },
+   "id": "asset-noivern",
+   "jsClass": "Draconic",
+   "statsMatchJs": true,
+   "artClass": "Draconic"
+  },
+  {
+   "group": "mech",
+   "name": "Pikachu",
+   "header": "Pikachu — Lightning — art 3/6/4/5/8/1 — matches js",
+   "abilities": [
+    {
+     "name": "Static Discharge (Counter)",
+     "badge": "badge 2 EP",
+     "text": "COUNTER: If this mech is attacked, deal 2 direct damage to the attacker. This effect triggers after damage is resolved. Can trigger or [sic] once per turn.",
+     "note": "\"or\" is a misprint; read as \"once\""
+    },
+    {
+     "name": "Overcharge Storm (Action)",
+     "badge": "badge 4 EP",
+     "text": "Select target Zone. For the next round, all non-Lightning Class Mechs entering or starting their turn in that Zone take 1 dimage [sic: damage]. This mech's SpPh increases by 1 for the round.",
+     "note": "\"Zone\" has no digital equivalent (R-004)"
+    }
+   ],
+   "artStats": {
+    "atk": 3,
+    "hp": 6,
+    "ap": 4,
+    "ep": 5,
+    "sp": 8,
+    "speed": 1
+   },
+   "id": "asset-pikachu",
+   "jsClass": "Lightning",
+   "statsMatchJs": true,
+   "artClass": "Lightning"
+  },
+  {
+   "group": "mech",
+   "name": "Salazzle",
+   "header": "Salazzle — Toxic — art 3/4/4/5/4/2 — matches js",
+   "abilities": [
+    {
+     "name": "Pheromone Mist",
+     "badge": "badge 3 EP",
+     "text": "Releases a gas that creates an irresistible illusion. Target enemy must attack one of its own allies if able, and is Beguiled (cannot target Salazzle, −2 ATK) for 1 round."
+    },
+    {
+     "name": "Corrosive Harem",
+     "badge": "badge 2 EP",
+     "text": "Surrounds Salazzle with a cloud of highly corrosive, sweet-smelling toxins. This must forces [sic] nearby enemies to be Beguiled, and can inflict Corrosion (constant damage) on all enemy mechs, regardless of armor.",
+     "note": "\"can inflict\" is optional/unclear; Corrosion damage amount unspecified (R-011)"
+    }
+   ],
+   "artStats": {
+    "atk": 3,
+    "hp": 4,
+    "ap": 4,
+    "ep": 5,
+    "sp": 4,
+    "speed": 2
+   },
+   "id": "asset-salazzle",
+   "jsClass": "Toxic",
+   "statsMatchJs": true,
+   "artClass": "Toxic"
+  },
+  {
+   "group": "mech",
+   "name": "Sandslash",
+   "header": "Sandslash — Earth — art 7/9/8/4/3/3 — matches js (card title reads \"SANDSLASH\")",
+   "abilities": [
+    {
+     "name": "Dig & Spike Trap",
+     "badge": "badge 3 EP",
+     "text": "If you have fewer active Mechs than the opponent, you may burrow to change this Mech's Speed Phase to Phase 5. If you do, you cannot be targeted this round. In the next round, return to your original Speed Phase and make a standard attack against an adjacent target that deals +2 ATK."
+    },
+    {
+     "name": "Crushing Claw & Rapid Spin",
+     "badge": "badge 5 EP",
+     "text": "Spend 5 Energy Points to make a devastating sweeping claw attack against one target, dealing full damage plus 3. If the target's Armor is destroyed, you may immediately make another standard attack on an additional target in the same Speed Phase."
+    }
+   ],
+   "artStats": {
+    "atk": 7,
+    "hp": 9,
+    "ap": 8,
+    "ep": 4,
+    "sp": 3,
+    "speed": 3
+   },
+   "id": "asset-sandslash",
+   "jsClass": "Earth",
+   "statsMatchJs": true,
+   "artClass": "Earth"
+  },
+  {
+   "group": "mech",
+   "name": "Skarmory",
+   "header": "Skarmory — Aerial — art 7/8/9/6/3/2 — matches js",
+   "abilities": [
+    {
+     "name": "Steel Wing",
+     "badge": "badge 2 EP",
+     "text": "When attacking an enemy with a lower Speed Phase, this Mech may add +2 ATK for that attack. If the attack reduces Armor to 0, it inflicts 1 damage directly to Heart Points. This ability can be used once per turn."
+    },
+    {
+     "name": "Spikes Sweep",
+     "badge": "badge 4 EP",
+     "text": "This Mech may move to an adjacent Speed Phase (higher or lower) and deal 3 damage to two different enemy Mechs in that Phase. For every Mech within that Speed Phase, it takes 1 point of Armor damage from the spikes.",
+     "note": "\"it\" ambiguous: Skarmory or the targets (R-012)"
+    }
+   ],
+   "artStats": {
+    "atk": 7,
+    "hp": 8,
+    "ap": 9,
+    "ep": 6,
+    "sp": 3,
+    "speed": 2
+   },
+   "id": "asset-skarmory",
+   "jsClass": "Aerial",
+   "statsMatchJs": true,
+   "artClass": "Aerial"
+  },
+  {
+   "group": "mech",
+   "name": "Sylveon",
+   "header": "Sylveon — Cosmic — art 7/10/6/3/2/3 — matches js",
+   "abilities": [
+    {
+     "name": "Tranquil Aura",
+     "badge": "badge 2 EP",
+     "text": "Once per round, this mech can emit a soothing wave. Reduce the ATK of all enemy Mech within Phase range by 3 until the end of the turn. This ability cannot be countered."
+    },
+    {
+     "name": "Piercing Fairy Strike",
+     "badge": "badge 3 EP",
+     "text": "Deals direct damage to Draconic Mechs. Sylveon's Speed Phase decrease by 1 and Armor Points decrease by 3.",
+     "note": "damage amount unspecified; \"Sylveon's … decrease\" reads as a self-cost (R-013)"
+    }
+   ],
+   "artStats": {
+    "atk": 7,
+    "hp": 10,
+    "ap": 6,
+    "ep": 3,
+    "sp": 2,
+    "speed": 3
+   },
+   "id": "asset-sylveon",
+   "jsClass": "Cosmic",
+   "statsMatchJs": true,
+   "artClass": "Cosmic"
+  },
+  {
+   "group": "mech",
+   "name": "Talonflame",
+   "header": "Talonflame — Aerial (dual Aerial/Pyro icons) — art 6/7/6/5/4/2 — matches js",
+   "abilities": [
+    {
+     "name": "Sky Strike",
+     "badge": "no EP badge",
+     "text": "Once per round, Talonflame may change its Speed Phase by 1 (up or down). If this ability is used to move to Phase 1, it gains +2 ATK for this round."
+    },
+    {
+     "name": "Blazing Dive",
+     "badge": "no EP badge",
+     "text": "Deal 4 damage to target Mech within your current Speed Phase range. If the target has lower AP than your ATK, it becomes 'Burned' (cannot attack next round).",
+     "note": "no cost printed on either ability (R-014)"
+    }
+   ],
+   "artStats": {
+    "atk": 6,
+    "hp": 7,
+    "ap": 6,
+    "ep": 5,
+    "sp": 4,
+    "speed": 2
+   },
+   "id": "asset-talonflame",
+   "jsClass": "Aerial",
+   "statsMatchJs": true,
+   "artClass": "Aerial",
+   "flavor": "The skies are its domain, and fire is its weapon."
+  },
+  {
+   "group": "mech",
+   "name": "Torterra",
+   "header": "Torterra — Plant — art 5/9/8/3/2/5 — matches js",
+   "abilities": [
+    {
+     "name": "Forest Guard",
+     "badge": "badge 2 EP",
+     "text": "Gain 4 Armor Points. If you have 2 or more Scrap Points, also gain 2 Heart Points."
+    },
+    {
+     "name": "Herd Migration",
+     "badge": "badge 3 EP",
+     "text": "Move up to 2 other friendly Plant Mechs up to 1 Speed Phase. Gain 1 Scrap Point for each Mech moved."
+    }
+   ],
+   "artStats": {
+    "atk": 5,
+    "hp": 9,
+    "ap": 8,
+    "ep": 3,
+    "sp": 2,
+    "speed": 5
+   },
+   "id": "asset-torterra",
+   "jsClass": "Plant",
+   "statsMatchJs": true,
+   "artClass": "Plant"
+  },
+  {
+   "group": "mech",
+   "name": "Typhlosion",
+   "header": "Typhlosion — Pyro — art 9/7/6/6/8/3 — matches js (card title misprinted \"TYPHOLOSION\")",
+   "abilities": [
+    {
+     "name": "Ability 1 (Defensive): Rage Peak",
+     "badge": "badge 3 EP",
+     "text": "When this mech takes damage, the attacker takes 2 direct HP, double this effect. This ability can trigger once per turn.",
+     "note": "\"double this effect\" ambiguous: 4 damage? or doubles something else (R-015)"
+    },
+    {
+     "name": "Ability 2 (Attack): Cinderblast Explosion",
+     "badge": "badge 6 EP",
+     "text": "A devastating, wide-area attack. Deals damage equal to ATK + 4 (total 13 damage) to one target. After use, this mech's SpPh becomes Phase 5 and it cannot attack for one turn.",
+     "note": "\"wide-area\" but \"one target\" (R-016)"
+    }
+   ],
+   "artStats": {
+    "atk": 9,
+    "hp": 7,
+    "ap": 6,
+    "ep": 6,
+    "sp": 8,
+    "speed": 3
+   },
+   "id": "asset-typhlosion",
+   "jsClass": "Pyro",
+   "statsMatchJs": true,
+   "artClass": "Pyro"
+  },
+  {
+   "group": "mech",
+   "name": "Tyranitar",
+   "header": "Tyranitar — Earth — art 10/8/10/7/6/4 — matches js",
+   "abilities": [
+    {
+     "name": "Mountain Smash (Attack)",
+     "badge": "badge 2 EP",
+     "text": "Declare an Attack. If this attack hits, deal an additional [4] unpreventable damage. If the target mech has fewer than [4] HP remaining, destroy it immediately and gain [2] SP. Can only target enemies within Speed Phase [4] and [5]."
+    },
+    {
+     "name": "Unyielding Ramrock Armor (Defensive)",
+     "badge": "badge 3 EP",
+     "text": "Activate when attacked. Prevent all AP damage from one attack. This ability can be used once per Round. If the attacking mech has a Speed Phase higher than [3], this ability cannot be used."
+    }
+   ],
+   "artStats": {
+    "atk": 10,
+    "hp": 8,
+    "ap": 10,
+    "ep": 7,
+    "sp": 6,
+    "speed": 4
+   },
+   "id": "asset-tyranitar",
+   "jsClass": "Earth",
+   "statsMatchJs": true,
+   "artClass": "Earth"
+  },
+  {
+   "group": "mech",
+   "name": "Umbreon",
+   "header": "Umbreon — Shadow — art 2/10/8/6/5/4 — **STAT≠** (js 5/7/6/5/3/3)",
+   "abilities": [
+    {
+     "name": "Moonlit Guard",
+     "badge": "badge 3, Passive",
+     "text": "This Mech gains +1 AP for each enemy Mech within 1 Speed Phase. While this Mech has 3 or more AP, it cannot be targeted by abilities or attacks from Mechs with a higher Speed Phase."
+    },
+    {
+     "name": "Shadow Bind",
+     "badge": "badge 2, Active",
+     "text": "Targets 1 enemy Mech within 1 Speed Phase. That Mech cannot move or use abilities until the end of this round. Costs 2 EP."
+    }
+   ],
+   "artStats": {
+    "atk": 2,
+    "hp": 10,
+    "ap": 8,
+    "ep": 6,
+    "sp": 5,
+    "speed": 4
+   },
+   "id": "asset-umbreon",
+   "jsClass": "Shadow",
+   "statsMatchJs": true,
+   "artClass": "Shadow"
+  },
+  {
+   "group": "mech",
+   "name": "Zangoose",
+   "header": "Zangoose — Beast — art 5/6/4/5/5/3 — matches js",
+   "abilities": [
+    {
+     "name": "Feral Claw Rage",
+     "badge": "badge 3 EP",
+     "text": "Pay 3 EP. This Mech can target any enemy Mech, regardless of Speed Phase positioning, for this round. Gain +1 ATK for this round. If this Mech has 3 or fewer HP, gain +3 ATK instead."
+    },
+    {
+     "name": "Rivalry Surge",
+     "badge": "badge 4 EP",
+     "text": "(Once per round) Pay 4 EP. Target an enemy Mech. This Mech deals additional damage equal to the total combined SP of all friendly BEAST Class Mechs currently in play. Reduce SP on this Mech by 2."
+    }
+   ],
+   "artStats": {
+    "atk": 5,
+    "hp": 6,
+    "ap": 4,
+    "ep": 5,
+    "sp": 5,
+    "speed": 3
+   },
+   "id": "asset-zangoose",
+   "jsClass": "Beast",
+   "statsMatchJs": true,
+   "artClass": "Beast"
+  },
+  {
+   "group": "support",
+   "name": "Aipom",
+   "header": "Aipom — Support Mech Drone — Beast — 4 SP — not in market",
+   "abilities": [
+    {
+     "name": "Support Ability 1: Tight-Grip Salvage",
+     "badge": null,
+     "text": "When deploying this card, attach up to two Equipment cards from your discard pile to this card's host Mech without paying their cost."
+    },
+    {
+     "name": "Support Ability 2: Tail-Hand Repair",
+     "badge": null,
+     "text": "Once per round, when the host Mech attacks, choose an attached Equipment card. That Equipment's effect may be activated an additional time this turn.",
+     "note": "equipment has no discard pile or activatable effects today (R-017)"
+    }
+   ]
+  },
+  {
+   "group": "support",
+   "name": "Glalie",
+   "header": "Glalie (file `arctic-support-drone.jpg`, bundled as \"Arctic\") — Support Mech Drone — Arctic — 3 SP — not in market",
+   "abilities": [
+    {
+     "name": "Support Ability 1: Ice Shield",
+     "badge": null,
+     "text": "When this Support Drone is deployed, the host Mech gains +2 AP. While the host Mech has Armor, it gains an additional +1 AP."
+    },
+    {
+     "name": "Support Ability 2: Frost Bond",
+     "badge": null,
+     "text": "While this Support Drone is attached to its host Mech, the host Mech gains +1 EP at the start of each of your turns. If the host Mech would be damaged, this Support Drone can absorb the first 1 damage (prevent 1 point of damage).",
+     "note": "card name is GLALIE; bundle calls it \"Arctic\" (R-018)"
+    }
+   ]
+  },
+  {
+   "group": "support",
+   "name": "Celebi",
+   "header": "Celebi — Support Mini Mech — Plant — 3 SP — not in market",
+   "abilities": [
+    {
+     "name": "Support Ability 1: Timewarp Heal",
+     "badge": null,
+     "text": "Once per round, when this Mini Mech is removed from the field (by any effect), you may return it to the field at the end of the turn with +2 HP. (This does not count as a normal deployment.)"
+    },
+    {
+     "name": "Support Ability 2: Nature's Restoration",
+     "badge": null,
+     "text": "Once per game, you may target 1 Mech (ally or yourself) within 2 spaces. Remove up to 2 damage counters and heal 2 HP. If the target is a Plant Mech, also remove 1 negative status effect.",
+     "note": "a Mini Mech with its own HP, and \"spaces\", do not exist digitally (R-019)"
+    }
+   ]
+  },
+  {
+   "group": "support",
+   "name": "Diglett",
+   "header": "Diglett — Support Mech Drone — Earth — 4 SP — market 4 ✔",
+   "abilities": [
+    {
+     "name": "Support Ability 1: Areal Terrain Adjust",
+     "badge": null,
+     "text": "Once per round, when the host Mech attacks, you may adjust the host's battlefield terrain to increase its Armor Points (AP) by 1 (max 10), or increase the target's damage taken by 1 Point. This must be a 'Class: Earth' host Mech."
+    },
+    {
+     "name": "Support Ability 2: Seismic Burrow",
+     "badge": null,
+     "text": "Once per game, during the Resolution Phase, you may decrease the host Mech's Speed Phase by 1 stage. While underground (indicated by this ability's use), the host Mech is untargetable by standard attacks until the next Economy Step.",
+     "note": "\"Resolution Phase\" / \"Economy Step\" are not digital steps (R-020)"
+    }
+   ]
+  },
+  {
+   "group": "support",
+   "name": "Falinks",
+   "header": "Falinks — Support Mech Drone — Combat — 2 SP — not in market",
+   "abilities": [
+    {
+     "name": "Phalanx Formation",
+     "badge": null,
+     "text": "Once per turn, when this Support Drone is attached to your Mech, you may give that Mech +1 AP and +1 DEF until the end of the turn.",
+     "note": "no DEF stat exists (R-021)"
+    },
+    {
+     "name": "United Assault",
+     "badge": null,
+     "text": "When your host Mech attacks, if it is at full HP, this Support Drone allows the host to deal +1 additional damage. (This damage is applied before damage reduction.)"
+    }
+   ]
+  },
+  {
+   "group": "support",
+   "name": "Flaaffy",
+   "header": "Flaaffy (card title misprinted \"FLAFFY\") — Support Mech Drone — Lightning — 7 SP — market 7 ✔",
+   "abilities": [
+    {
+     "name": "Support Ability 1: Thundercloud Shield",
+     "badge": null,
+     "text": "Deploy Phase: When this Drone is first deployed, the host Mech gains 2 temporary Armor Points (AP). These AP are removed at the start of the Resolution Phase."
+    },
+    {
+     "name": "Support Ability 2: Overcharge Booster",
+     "badge": null,
+     "text": "Economy Step: At the start of this step, the host Mech may spend 1 Energy Point (EP) to have its attacks deal +1 un-avoidable damage this round.",
+     "note": "\"Resolution Phase\" / \"Economy Step\" (R-020)"
+    }
+   ]
+  },
+  {
+   "group": "support",
+   "name": "Flapple",
+   "header": "Flapple — Support Mech Drone — Draconic — 3 SP — not in market",
+   "abilities": [
+    {
+     "name": "Ripening Aura",
+     "badge": null,
+     "text": "Once per turn, when this Support Drone is attached to its host Mech, the host gains +1 ATK and +1 EP until the end of the turn."
+    },
+    {
+     "name": "Dragon Fruit Boost",
+     "badge": null,
+     "text": "When this Support Drone is attached to its host Mech, the host can use one additional Energy Point (EP) to activate an ability each turn.",
+     "note": "meaning unclear: one extra EP of spend, or one extra ability per turn (R-022)"
+    }
+   ]
+  },
+  {
+   "group": "support",
+   "name": "Hoothoot",
+   "header": "Hoothoot — Support Mech Drone — Aerial — 2 SP — not in market",
+   "abilities": [
+    {
+     "name": "Support Ability 1: Chrono-Recalibration",
+     "badge": null,
+     "text": "Once per round, during the Resolution Phase, if the host Mech did not attack, it may gain 1 Energy Point (EP)."
+    },
+    {
+     "name": "Support Ability 2: Advanced Keen Eye",
+     "badge": null,
+     "text": "Once per round, when the host Mech attacks, you may reveal up to 2 unplayed cards from the target opponent's hand. For each Mech card revealed, the host Mech's ATK is increased by 1 for this attack."
+    }
+   ]
+  },
+  {
+   "group": "support",
+   "name": "Raboot",
+   "header": "Raboot — Support Mech Drone — Pyro — 4 SP — not in market",
+   "abilities": [
+    {
+     "name": "Support Ability 1: Quick Steps",
+     "badge": null,
+     "text": "Raboot's high-speed movements and battle instincts increase the host Mech's agility, granting +1 Speed Phase and +1 ATK until the end of the round."
+    },
+    {
+     "name": "Support Ability 2: Team Spirit",
+     "badge": null,
+     "text": "Raboot's loyal and determined nature boosts the host Mech's resolve. Once per round, when the host Mech takes damage, it gains +2 AP until the end of the round."
+    }
+   ]
+  },
+  {
+   "group": "support",
+   "name": "Reuniclus",
+   "header": "Reuniclus — Support Mech Drone — Cosmic — 7 SP — market 7 ✔",
+   "abilities": [
+    {
+     "name": "Support Ability 1: Cosmic Nexus",
+     "badge": null,
+     "text": "Once per round, during the Resolution Phase, you may increase the Host Mech's ATK and AP by +1 for the duration of its first attack in the round."
+    },
+    {
+     "name": "Support Ability 2: Harmonious Barrier",
+     "badge": null,
+     "text": "Once per game, during the Resolution Phase, when an attack hits the Host Mech, you may reduce the damage to its AP and HP by -2 for that attack."
+    }
+   ]
+  },
+  {
+   "group": "support",
+   "name": "Spinarak",
+   "header": "Spinarak — Support Mech Drone — Insect — 4 SP — not in market",
+   "abilities": [
+    {
+     "name": "Support Ability 1: Entangling Restraints",
+     "badge": null,
+     "text": "Once per game, during the Combat Phase, when your host Mech attacks, you may attach an 'Entanglement' token to the target opponent's Mech. While Entangled, the opponent's Mech cannot change speed phases and cannot retreat. If the host Mech moves, this token is removed."
+    },
+    {
+     "name": "Support Ability 2: Phasing Arachno-Camo",
+     "badge": null,
+     "text": "Once per round, when your host Mech is targeted for an attack, you may force the opponent to discard the top card of their deck. If the discarded card is a Mech card, the attack misses and the host Mech cannot be targeted again this round.",
+     "note": "mills the opponent's deck; \"Combat Phase\" not a digital step (R-020, R-024)"
+    }
+   ]
+  },
+  {
+   "group": "support",
+   "name": "Squirtle",
+   "header": "Squirtle — Support Mech Drone — Aqua — 6 SP — not in market",
+   "abilities": [
+    {
+     "name": "Support Ability 1: Hydro-Aura",
+     "badge": null,
+     "text": "Once per round, when an allied 'Aqua' class Mech on the same zone is targeted by an attack, you may grant it +2 Armor Points (AP) before damage is calculated. If that allied Mech is at full HP, it also gains 1 temporary Energy Point (EP). (This ability can be used once per turn)."
+    },
+    {
+     "name": "Support Ability 2: Hydrant Stream",
+     "badge": null,
+     "text": "Once per round, when an enemy Mech accelerates into the same phase as your host Mech, you may trigger this ability. All enemy Mechs in that phase have their Attack Points (ATK) reduced by -1 for the remainder of the round.",
+     "note": "\"zone\" (R-004); \"accelerates into\" must hook phase-shift events (R-025)"
+    }
+   ]
+  },
+  {
+   "group": "support",
+   "name": "Zubat",
+   "header": "Zubat — Support Mech Drone — Toxic — 5 SP — market 5 ✔",
+   "abilities": [
+    {
+     "name": "Support Ability 1: Echolocation Venom",
+     "badge": null,
+     "text": "Once per round, when the host Mech attacks, the target Mech's Armor Points (AP) are reduced by an additional 1 Point."
+    },
+    {
+     "name": "Support Ability 2: Sonic Confusion",
+     "badge": null,
+     "text": "Once per game, during the Resolution Phase, you may force an enemy Mech in range to attack a different valid target of your choice. This attack must target the other Mech if possible.",
+     "note": "\"Resolution Phase\" (R-020)"
+    }
+   ]
+  },
+  {
+   "group": "equipment",
+   "name": "Ablative Thermal Armor",
+   "header": "Ablative Thermal Armor (Anti-Pyro / Anti-Lightning) — cost 3 — market 3 ✔",
+   "abilities": [
+    {
+     "name": "Effect",
+     "badge": null,
+     "text": "Negates status conditions like 'Overheated' and reduces incoming ATK damage from Pyro and Lightning Mechs by half (rounded down). If this Armor is given to a Pyro or Lightning Mech they will gain 2× bonus armor."
+    }
+   ],
+   "flavor": "Designed with heat-dissipating ceramic tiles and grounding cables to shrug off high-voltage surges and plasma fire."
+  },
+  {
+   "group": "equipment",
+   "name": "Cryo-Insulated Frost Armor",
+   "header": "Cryo-Insulated Frost Armor (Anti-Arctic) — cost 3 — market 3 ✔",
+   "abilities": [
+    {
+     "name": "Effect",
+     "badge": null,
+     "text": "Prevents freezing or speed-reduction effects from Arctic Mechs. Grants +2 AP when deployed in cold-themed Zone cards. If this armor is given to a Arctic Mech it will gain 2× bonus armor.",
+     "note": "\"Zone cards\" (R-004)"
+    }
+   ],
+   "flavor": "Multi-layered aerogel lining that prevents internal fluid freeze-ups."
+  },
+  {
+   "group": "equipment",
+   "name": "Hydro-Sealed Pressurized Plating",
+   "header": "Hydro-Sealed Pressurized Plating (Anti-Aqua / Anti-Toxic) — cost 4 — market 4 ✔",
+   "abilities": [
+    {
+     "name": "Effect",
+     "badge": null,
+     "text": "Prevents corrosive damage or speed penalties from Aqua and Toxic class attacks. Aqua attacks deal 0 damage to this armor. If this armor is given to an Aqua or Toxic Mech they will gain 2× bonus armor.",
+     "note": "\"0 damage to this armor\" vs the engine zeroing all Aqua damage to the host (R-026)"
+    }
+   ],
+   "flavor": "Designed with rubberized gaskets and positive-pressure internal seals that keep out fluids and chemical agents."
+  }
+ ]
+}
