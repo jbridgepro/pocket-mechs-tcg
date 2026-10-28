@@ -7,7 +7,9 @@ const game=(...units)=>({stage:'play',round:1,turn:0,log:[],units,players:[0,1].
 let u=unit();assert.equal(Status.add(u,'frozen',{rounds:2}),true);Status.add(u,'frozen',{rounds:1,stacks:2});
 assert.deepEqual(u.status,[{name:'frozen',rounds:2,stacks:3}]);
 Status.tick([u],1);assert.equal(Status.has(u,'frozen'),true);Status.tick([u],0);Status.tick([u],0);assert.equal(Status.has(u,'frozen'),false);
-assert.equal(Status.add(unit({armor:'cryo'}),'frozen'),false);assert.equal(Status.add(unit({armor:'hydro'}),'corrosion'),false);
+// armor immunity is limited to the classes the card names
+assert.equal(Status.add(unit({armor:'cryo'}),'frozen',{src:{class:'Arctic'}}),false);assert.equal(Status.add(unit({armor:'cryo'}),'frozen',{src:{class:'Pyro'}}),true);assert.equal(Status.add(unit({armor:'cryo'}),'frozen'),true);
+assert.equal(Status.add(unit({armor:'hydro'}),'corrosion',{src:{class:'Toxic'}}),false);assert.equal(Status.add(unit({armor:'hydro'}),'corrosion',{src:{class:'Draconic'}}),true);
 u=unit();Status.add(u,'burned');Status.cleanse(u);assert.equal(Status.has(u,'burned'),false);
 
 // damage pipeline: AP before HP, ignoreAP, direct, armor matrix

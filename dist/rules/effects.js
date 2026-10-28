@@ -7,7 +7,7 @@ const Triggers=node?require('./triggers.js'):root.RulesTriggers;
 const Defs=node?require('./card-defs.js'):root.CardDefs;
 const say=(g,t)=>{g.log.unshift(t);g.log=g.log.slice(0,30)};
 const other=o=>o==='player'?'ai':o==='ai'?'player':1-o;
-const passives=u=>Defs.get(u.id)?.passives||[];
+const passives=u=>Defs.passivesOf(u);
 // ATK bonuses from passives (Decidueye, Blastoise's shell, Infernape's rage).
 const atkBonus=(g,u)=>passives(u).reduce((n,p)=>n+(p.atkBonus?p.atkBonus(g,u):0),0);
 const pseudo=(g,name,owner)=>({uid:'src:'+name,name,owner,class:'Toxic',hpNow:1});   // damage source for statuses and hazards
@@ -19,7 +19,9 @@ function reach(g,u,t,base=1,std=false){
 // Every KO goes through here: discard, VP, pilot scrap, win check. A self-KO scores for the opponent.
 function destroy(g,killer,t){
   const scorer=killer.owner===t.owner?other(t.owner):killer.owner,p=g.players[scorer],points=2+(t.support||t.droneAttached?1:0),num=typeof scorer==='number',who=num?'Player '+(scorer+1):scorer==='ai'?'AI':'You';
-  g.units=g.units.filter(u=>u.uid!==t.uid);g.players[t.owner].discard.push(t);p.vp+=points;
+  g.units=g.units.filter(u=>u.uid!==t.uid);const owner=g.players[t.owner];owner.discard.push(t);p.vp+=points;
+  if(typeof t.armor==='string')(owner.equipDiscard||(owner.equipDiscard=[])).push(t.armor);
+  if(t.support&&Defs.items[t.support]?.returns)(owner.freeDrones||(owner.freeDrones=[])).push(t.support);
   if(p.pilot==='Don Giovanni'&&scorer===killer.owner)p.scrap=Math.min(10,p.scrap+2);
   say(g,t.name+' destroyed. '+who+' +'+points+' VP.');
   if(p.vp>=15){g.stage='finished';g.winner=scorer;if(num)say(g,who+' wins!')}
@@ -70,7 +72,7 @@ function holds(c,g,u,t,ctx){
   return (c.within==null||Math.abs(t.phase-u.phase)<=c.within)&&(c.beyond==null||Math.abs(t.phase-u.phase)>c.beyond)&&(!c.killed||ctx.killed.has(t.uid))
     &&(!c.selfAP||inRange(Phase.effectiveAP(u),c.selfAP))&&(!c.selfHP||inRange(u.hpNow,c.selfHP))
     &&(!c.targetAP||inRange(pre.ap,c.targetAP))&&(!c.targetAPBelowAtk||pre.ap<Phase.effectiveAttack(u))&&(!c.targetSP||inRange(pre.sp,c.targetSP))
-    &&(!c.targetToxin||inRange(Status.get(t,'toxin')?.stacks||0,c.targetToxin))&&(!c.targetHas||Status.has(t,c.targetHas))
+    &&(!c.targetToxin||inRange(Status.get(t,'toxin')?.stacks||0,c.targetToxin))&&(!c.targetHas||Status.has(t,c.targetHas))&&(!c.targetClass||t.class===c.targetClass)&&(!c.targetFull||t.hpNow>=t.hp)&&(!c.selfArmor||!!u.armor)
     &&(c.selfPhase==null||u.phase===c.selfPhase)&&(!c.enemyInPhase||g.units.some(x=>x.owner!==u.owner&&x.phase===u.phase))
     &&(!c.targetAPBroken||(pre.ap>0&&Phase.effectiveAP(t)===0))&&(!c.ownerScrap||inRange(g.players[u.owner].scrap,c.ownerScrap))&&(!c.moved||ctx.moved?.has(t.uid))&&(!c.notMoved||u.movedRound!==g.round);
 }
@@ -105,7 +107,11 @@ function hazardHit(g,u,h){
   return dealDamage(g,pseudo(g,h.name,h.owner),u,{amount:h.dmg,direct:true,noTrigger:true});
 }
 const hazardsFor=(g,u)=>(g.hazards||[]).filter(h=>h.phase===u.phase&&h.exceptClass!==u.class);
-const enterPhase=(g,u)=>{for(const h of hazardsFor(g,u)){if(!g.units.includes(u))break;hazardHit(g,u,h)}};
+const enterPhase=(g,u)=>{
+  for(const x of g.units)if(x.status)x.status=x.status.filter(s=>!(s.name==='entangled'&&s.by===u.uid));   // when the host moves, its Entanglement tokens are removed
+  Triggers.fire(g,'enteredPhase',{unit:u});
+  for(const h of hazardsFor(g,u)){if(!g.units.includes(u))break;hazardHit(g,u,h)}
+};
 // Zones hit on entering, and at the end of the owner's turn (or at its start when the zone says when:'start').
 const turnHazards=(g,owner,when)=>{for(const u of [...g.units])if(u.owner===owner)for(const h of hazardsFor(g,u)){if(!g.units.includes(u))break;if((h.when==='start')===(when==='start'))hazardHit(g,u,h)}};
 const endTurnHazards=(g,owner)=>turnHazards(g,owner,'end');
@@ -139,7 +145,7 @@ function run(g,unit,effects,targets,ctx={}){
     if(e.buff)for(const [stat,n] of Object.entries(e.buff)){if(stat==='atk')s.roundBuff=(s.roundBuff||0)+n;events.push({type:'buff',target:s.uid,stat,amount:n})}
     if(e.stat)for(const [stat,n] of Object.entries(e.stat)){s[stat]=Math.max(0,(Number(s[stat])||0)+n);if(stat==='apNow'||stat==='epNow')s[stat]=Math.min(10,s[stat]);events.push({type:'stat',target:s.uid,stat,amount:n})}
     if(e.tempAP){const gain=Math.max(0,Math.min(e.tempAP,10-s.apNow));s.apNow+=gain;s.tempAP=(s.tempAP||0)+gain;events.push({type:'restoreAP',target:s.uid,amount:gain})}
-    if(e.status){const applied=Status.add(s,e.status,{rounds:e.rounds||1,stacks:e.stacks||1,by:e.by?unit.uid:undefined,forceAlly:e.forceAlly,g});events.push({type:'status',target:s.uid,name:e.status,applied})}
+    if(e.status){const applied=Status.add(s,e.status,{rounds:e.rounds||1,stacks:e.stacks||1,by:e.by?unit.uid:undefined,forceAlly:e.forceAlly,at:e.at?ctx.choices?.forced:undefined,src:unit,g});events.push({type:'status',target:s.uid,name:e.status,applied})}
     if(e.cleanse){Status.cleanse(s);events.push({type:'cleanse',target:s.uid})}
     if(e.tag){addTag(s,e.tag);events.push({type:'tag',target:s.uid,name:e.tag})}
     if(e.costMod!=null)s.costMod=e.costMod;
@@ -160,6 +166,11 @@ function run(g,unit,effects,targets,ctx={}){
     }
     if(e.hazard){const phase=placeHazard(g,s,e.hazard,ctx.choices?.phase);events.push({type:'hazard',target:s.uid,phase,name:e.hazard.name||'Toxic Zone'})}
     if(e.recall){recall(g,s);events.push({type:'recall',target:s.uid})}
+    if(e.salvage){const pl=g.players[s.owner];if(!s.armor&&pl.equipDiscard?.length){const k=pl.equipDiscard.pop(),it=Defs.items[k];s.armor=k;s.apNow+=it.classes.includes(s.class)?6:3;say(g,s.name+' salvages '+it.name+'.');events.push({type:'salvage',target:s.uid,item:k})}}
+    if(e.cleanseOne&&s.status?.length){s.status.shift();events.push({type:'cleanse',target:s.uid})}
+    if(e.reveal){const o=g.players[other(s.owner)];say(g,s.name+' reveals '+(o.hand.slice(0,e.reveal).map(c=>c.name).join(', ')||'no cards')+' from the opponent\'s hand.')}
+    if(e.setRound)s[e.setRound]=g.round;
+    if(e.millNullify&&ctx.hit){const o=g.players[other(s.owner)],card=o.deck.shift();if(card){o.discard.push(card);say(g,s.name+'\'s drone makes the opponent discard '+card.name+': the attack misses.');ctx.hit.amount=0;addTag(s,'untargetable');events.push({type:'dodge',target:s.uid})}}
     if(e.draw){const p=g.players[s.owner];for(let k=0;k<e.draw;k++)if(p.deck?.length&&p.hand.length<10){p.hand.push(p.deck.shift());events.push({type:'draw',target:s.uid})}}
     if(e.flag){s[e.flag]=!e.off}
     if(e.halveEP){s.epNow=Math.floor(s.epNow/2);s.bonusAttacks=0;events.push({type:'stat',target:s.uid,stat:'epNow',amount:0})}
@@ -188,7 +199,7 @@ function run(g,unit,effects,targets,ctx={}){
 }
 // A passive's effects target the unit that owns it, the attacker, or the damaged unit. Damage from a passive never re-triggers passives.
 Triggers.runner=(g,unit,p,ctx)=>{
-  const subject=p.to==='attacker'?ctx.source:p.to==='victim'?ctx.target:p.to==='foe'?pickFoe(g,unit,ctx):unit;
+  const subject=p.to==='attacker'?ctx.source:p.to==='victim'?ctx.target:p.to==='foe'?pickFoe(g,unit,ctx):p.to==='mover'?ctx.unit:unit;
   if(!subject)return [];
   if(/Damage$/.test(p.on))say(g,unit.name+' reacts.');
   return run(g,unit,p.effects,[subject],{fromPassive:true,hit:ctx});

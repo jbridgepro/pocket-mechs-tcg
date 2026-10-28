@@ -15,5 +15,15 @@ for(const [id,def] of Object.entries(Defs.defs)){
     n++;
   });
 }
+// drones and armor: name, text and printed cost
+const group=text.filter(c=>c.group!=='mech');let items=0;
+for(const [key,it] of Object.entries(Defs.items)){
+  const card=group.find(c=>c.header.toLowerCase().startsWith(it.name.split(' ')[0].toLowerCase())||c.name.toLowerCase().startsWith(it.name.split(' ')[0].toLowerCase()));
+  assert.ok(card,key+' missing from card-text.json');assert.ok(it.verified?.date,key+' has no verified stamp');
+  assert.equal(it.abilities.length,card.abilities.length,key+' ability count');
+  const cost=+(card.header.match(/(\d+) SP/)||card.header.match(/cost (\d+)/))[1];assert.equal(it.cost,cost,key+' cost vs card');
+  it.abilities.forEach((a,i)=>{assert.ok(card.abilities[i].name.toLowerCase().includes(a.name.toLowerCase()),key+' ability name '+a.name+' vs '+card.abilities[i].name);assert.equal(a.text,card.abilities[i].text,key+' text '+(i+1));items++});
+}
+assert.equal(Object.keys(Defs.items).length,16);
 for(const m of mechs.filter(m=>m.abilitiesImplemented))assert.ok(Defs.get(m.id),m.id+' flagged implemented without a definition');
-console.log('Card definitions match verified text:',n,'abilities across',Object.keys(Defs.defs).length,'cards.');
+console.log('Card definitions match verified text:',n,'mech abilities across',Object.keys(Defs.defs).length,'cards, plus',items,'drone/armor effects across 16 items.');

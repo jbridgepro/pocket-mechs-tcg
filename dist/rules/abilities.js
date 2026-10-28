@@ -4,9 +4,9 @@ const node=typeof module!=='undefined'&&module.exports;
 const Defs=node?require('./card-defs.js'):root.CardDefs;
 const Status=node?require('./status.js'):root.RulesStatus;
 const Fx=node?require('./effects.js'):root.RulesEffects;
-const list=card=>Defs.get(card.id)?.abilities||[];
+const list=card=>Defs.abilitiesOf(card);
 const get=(card,slot)=>list(card)[slot-1]||null;
-const passives=u=>Defs.get(u.id)?.passives||[];
+const passives=u=>Defs.passivesOf(u);
 // Display strings for the HUD, same fields the card data already uses.
 function describe(card){
   const a=list(card);if(!a.length)return {};
@@ -14,7 +14,7 @@ function describe(card){
 }
 const reach=Fx.reach;
 // A Beguiled Mech cannot target whoever beguiled it; some Mechs hide from certain attackers.
-const canTarget=(g,att,t)=>!passives(t).some(p=>p.hides&&p.hides(g,t,att))&&!att.status?.some(s=>s.name==='beguiled'&&s.by===t.uid);
+const canTarget=(g,att,t,std=false)=>!passives(t).some(p=>p.hides&&p.hides(g,t,att,std))&&!att.status?.some(s=>s.name==='beguiled'&&s.by===t.uid);
 const costOf=(u,a)=>Math.max(0,a.cost+(u.costMod||0)+passives(u).reduce((n,p)=>n+(p.costDelta?p.costDelta(u):0),0));
 // ATK added to a standard attack: passives, plus Leafeon's Eco-Blade (+3 ATK when it has exactly 0 AP).
 const atkBonus=(g,u)=>Fx.atkBonus(g,u)+(u.tags?.includes('ecoblade')&&u.apNow===0?3:0);
@@ -32,7 +32,8 @@ function canUse(g,u,slot){
   if(a.passive)return {ok:false,reason:'Passive ability: always active.'};
   if(u.hpNow<=0)return {ok:false,reason:'This Mech is destroyed.'};
   const stop=Status.blocker(u,'ability');if(stop)return {ok:false,reason:u.name+' is '+stop+'.'};
-  if((p.abilities||[]).includes(u.phase))return {ok:false,reason:'An ability was already used in this phase.'};
+  if(!a.drone&&(p.abilities||[]).includes(u.phase))return {ok:false,reason:'An ability was already used in this phase.'};
+  if(a.oncePerGame&&u.gameUsed?.[slot])return {ok:false,reason:'Already used this game.'};
   if(a.require){const why=a.require(g,u);if(why)return {ok:false,reason:why}}
   if(a.asAttack){if(u.attacked||(p.attacks||[]).includes(u.phase))return {ok:false,reason:'Already attacked in this phase.'};const stop2=Status.blocker(u,'attack');if(stop2)return {ok:false,reason:u.name+' is '+stop2+' and cannot attack.'}}
   if(a.once&&u.once?.[slot]===g.round)return {ok:false,reason:'Already used this round.'};
@@ -54,7 +55,8 @@ function resolve(g,u,slot,ids=[],choices={}){
   if(!ids.length||ids.some(id=>!legal.includes(id))||new Set(ids).size!==ids.length)throw Error('Choose legal targets in range.');
   const t=ids.map(id=>g.units.find(x=>x.uid===id));if(a.order==='phase')t.sort((x,y)=>x.phase-y.phase);
   const cost=costOf(u,a),extra=a.extra?Math.max(0,Math.min(a.extra.max,Math.floor(choices.extra)||0,u.epNow-cost)):0;
-  u.epNow-=cost+extra;u.costMod=0;(g.players[u.owner].abilities||(g.players[u.owner].abilities=[])).push(u.phase);
+  u.epNow-=cost+extra;u.costMod=0;if(!a.drone)(g.players[u.owner].abilities||(g.players[u.owner].abilities=[])).push(u.phase);
+  if(a.oncePerGame)(u.gameUsed||(u.gameUsed={}))[slot]=true;
   if(a.once||a.noConsecutive)(u.once||(u.once={}))[slot]=g.round;
   if(a.effects.some(e=>e.damage!=null))u.revealed=g.round;
   Fx.say(g,u.name+' used '+a.name+(a.target==='self'?'.':' on '+t.map(x=>x.name).join(', ')+'.'));
@@ -63,7 +65,7 @@ function resolve(g,u,slot,ids=[],choices={}){
   return events;
 }
 // Questions a player must answer before using an ability: [{key,title,options:[{value,label}]}]. Defaults apply when unanswered.
-function questions(g,u,slot){
+function questions(g,u,slot,ids=[]){
   const a=get(u,slot);if(!a||a.passive||!canUse(g,u,slot).ok)return [];
   const qs=[],left=u.epNow-costOf(u,a);
   if(a.extra&&left>0){const max=Math.min(a.extra.max,left);qs.push({key:'extra',title:a.name+': spend extra EP?',options:[...Array(max+1).keys()].map(n=>({value:n,label:n?'+'+n+' EP (+'+n+' damage)':'No extra EP'}))})}
@@ -72,6 +74,7 @@ function questions(g,u,slot){
   const mv=a.effects?.find(e=>e.shift&&e.shift.exact==null),hz=a.effects?.find(e=>e.hazard);
   if(mv){const o=Fx.shiftOptions(g,u,mv.shift,null,false);if(o.length>1)qs.push({key:'phase',title:a.name+': move to which phase?',options:o.map(p=>({value:p,label:'Phase '+(p+1)}))})}
   else if(hz){const o=(hz.hazard.any?[0,1,2,3,4]:[u.phase-1,u.phase+1]).filter(p=>p>=0&&p<=4);if(o.length>1)qs.push({key:'phase',title:a.name+': which lane?',options:o.map(p=>({value:p,label:'Phase '+(p+1)}))})}
+  if(a.forceTarget&&ids[0]){const v=g.units.find(x=>x.uid===ids[0]);if(v){const o=g.units.filter(x=>x.uid!==v.uid&&x.hpNow>0&&reach(g,v,x,1,true));if(o.length)qs.push({key:'forced',title:'Force '+v.name+' to attack which Mech?',options:o.map(x=>({value:x.uid,label:x.name+(x.owner===v.owner?' (its ally)':'')}))})}}
   return qs;
 }
 root.Abilities={list,get,describe,reach,canTarget,atkBonus,afterAttack,costOf,targets,canUse,resolve,questions};if(node)module.exports=root.Abilities;

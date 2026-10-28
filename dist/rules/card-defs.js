@@ -277,6 +277,79 @@ const defs={
       effects:[{shift:{max:1,dir:'any'},to:'self',required:true,first:true},{damage:3,if:{within:1}},{stat:{apNow:-1},if:{within:1}}]}
   ]}
 };
+
+// Drones and armor. Drone passives run as extra passives of the host Mech, drone abilities appear as extra ability slots (3 and 4).
+const oppOf=(g,u)=>g.players[typeof u.owner==='number'?1-u.owner:u.owner==='player'?'ai':'player'];
+const std=c=>!!(c.spec&&(c.spec.std||c.spec.ability));
+// "When the host attacks": its standard attack or ability, whether or not damage got through.
+const hostHit=(u,c)=>c.source.uid===u.uid&&std(c);
+const items={
+  aipom:{kind:'support',name:'Aipom Support Drone',cost:4,class:'Beast',verified:{date:V,rulings:['R-017','R-062']},
+    passives:[{on:'onAttach',if:(g,u,c)=>c.unit.uid===u.uid,effects:[{salvage:true}]}],
+    abilities:[{name:'Tight-Grip Salvage',passive:true,drone:true,cost:0,text:"When deploying this card, attach up to two Equipment cards from your discard pile to this card's host Mech without paying their cost."},{name:'Tail-Hand Repair',passive:true,drone:true,partial:true,cost:0,text:"Once per round, when the host Mech attacks, choose an attached Equipment card. That Equipment's effect may be activated an additional time this turn."}]},
+  glalie:{kind:'support',name:'Glalie Support Drone',cost:3,class:'Arctic',verified:{date:V,rulings:['R-018','R-063']},
+    passives:[{on:'onAttach',if:(g,u,c)=>c.unit.uid===u.uid,effects:[{stat:{apNow:2}},{stat:{apNow:1},if:{selfArmor:true}}]},
+      {on:'startTurn',if:(g,u,c)=>c.owner===u.owner,effects:[{stat:{epNow:1}}]},
+      {on:'beforeDamage',oncePer:'round',if:(g,u,c)=>c.target.uid===u.uid&&c.amount>0,effects:[{reduceBy:{n:1,min:0}}]}],
+    abilities:[{name:'Ice Shield',passive:true,drone:true,cost:0,text:"When this Support Drone is deployed, the host Mech gains +2 AP. While the host Mech has Armor, it gains an additional +1 AP."},{name:'Frost Bond',passive:true,drone:true,cost:0,text:"While this Support Drone is attached to its host Mech, the host Mech gains +1 EP at the start of each of your turns. If the host Mech would be damaged, this Support Drone can absorb the first 1 damage (prevent 1 point of damage)."}]},
+  celebi:{kind:'support',name:'Celebi Support Mini Mech',cost:3,class:'Plant',returns:true,verified:{date:V,rulings:['R-019','R-064']},
+    passives:[{on:'onAttach',if:(g,u,c)=>c.unit.uid===u.uid&&!!c.free,effects:[{heal:2}]}],
+    abilities:[{name:'Timewarp Heal',passive:true,drone:true,cost:0,text:"Once per round, when this Mini Mech is removed from the field (by any effect), you may return it to the field at the end of the turn with +2 HP. (This does not count as a normal deployment.)"},
+      {name:"Nature's Restoration",drone:true,oncePerGame:true,cost:0,range:2,side:'ally',text:"Once per game, you may target 1 Mech (ally or yourself) within 2 spaces. Remove up to 2 damage counters and heal 2 HP. If the target is a Plant Mech, also remove 1 negative status effect.",effects:[{heal:2},{cleanseOne:true,if:{targetClass:'Plant'}}]}]},
+  diglett:{kind:'support',name:'Diglett Support Drone',cost:4,class:'Earth',verified:{date:V,rulings:['R-020','R-065']},
+    passives:[{on:'afterDamage',oncePer:'round',if:(g,u,c)=>hostHit(u,c)&&u.class==='Earth'&&u.apNow<10,effects:[{stat:{apNow:1}}]},
+      {hides:(g,t,att,stdAttack)=>!!stdAttack&&att.owner!==t.owner&&!!t.tags?.includes('underground')}],
+    abilities:[{name:'Areal Terrain Adjust',passive:true,drone:true,cost:0,text:"Once per round, when the host Mech attacks, you may adjust the host's battlefield terrain to increase its Armor Points (AP) by 1 (max 10), or increase the target's damage taken by 1 Point. This must be a 'Class: Earth' host Mech."},
+      {name:'Seismic Burrow',drone:true,oncePerGame:true,cost:0,target:'self',text:"Once per game, during the Resolution Phase, you may decrease the host Mech's Speed Phase by 1 stage. While underground (indicated by this ability's use), the host Mech is untargetable by standard attacks until the next Economy Step.",effects:[{shift:{max:1,dir:'accel'}},{tag:'underground'}]}]},
+  falinks:{kind:'support',name:'Falinks Support Drone',cost:2,class:'Combat',verified:{date:V,rulings:['R-021']},
+    passives:[{on:'startTurn',if:(g,u,c)=>c.owner===u.owner,effects:[{tempAP:1}]},{atkBonus:(g,u)=>u.hpNow>=u.hp?1:0}],
+    abilities:[{name:'Phalanx Formation',passive:true,drone:true,cost:0,text:"Once per turn, when this Support Drone is attached to your Mech, you may give that Mech +1 AP and +1 DEF until the end of the turn."},{name:'United Assault',passive:true,drone:true,cost:0,text:"When your host Mech attacks, if it is at full HP, this Support Drone allows the host to deal +1 additional damage. (This damage is applied before damage reduction.)"}]},
+  flaaffy:{kind:'support',name:'Flaaffy Support Drone',cost:7,class:'Lightning',verified:{date:V,rulings:['R-020','R-066']},
+    passives:[{on:'onAttach',if:(g,u,c)=>c.unit.uid===u.uid,effects:[{tempAP:2}]},
+      {on:'startTurn',if:(g,u,c)=>c.owner===u.owner&&u.epNow>=1,effects:[{stat:{epNow:-1}},{tag:'overboost'}]},
+      {on:'afterDamage',to:'victim',if:(g,u,c)=>hostHit(u,c)&&!!u.tags?.includes('overboost'),effects:[{damage:1,direct:true}]}],
+    abilities:[{name:'Thundercloud Shield',passive:true,drone:true,cost:0,text:"Deploy Phase: When this Drone is first deployed, the host Mech gains 2 temporary Armor Points (AP). These AP are removed at the start of the Resolution Phase."},{name:'Overcharge Booster',passive:true,drone:true,cost:0,text:"Economy Step: At the start of this step, the host Mech may spend 1 Energy Point (EP) to have its attacks deal +1 un-avoidable damage this round."}]},
+  flapple:{kind:'support',name:'Flapple Support Drone',cost:3,class:'Draconic',verified:{date:V,rulings:['R-022']},
+    passives:[{on:'startTurn',if:(g,u,c)=>c.owner===u.owner,effects:[{buff:{atk:1}},{stat:{epNow:1}},{costMod:-1}]}],
+    abilities:[{name:'Ripening Aura',passive:true,drone:true,cost:0,text:"Once per turn, when this Support Drone is attached to its host Mech, the host gains +1 ATK and +1 EP until the end of the turn."},{name:'Dragon Fruit Boost',passive:true,drone:true,cost:0,text:"When this Support Drone is attached to its host Mech, the host can use one additional Energy Point (EP) to activate an ability each turn."}]},
+  hoothoot:{kind:'support',name:'Hoothoot Support Drone',cost:2,class:'Aerial',verified:{date:V,rulings:['R-020','R-067']},
+    passives:[{on:'endRound',if:(g,u)=>!u.attacked,effects:[{stat:{epNow:1}}]},
+      {atkBonus:(g,u)=>u.keenUsed===g.round?0:Math.min(2,oppOf(g,u).hand.length)},
+      {on:'afterDamage',oncePer:'round',if:(g,u,c)=>hostHit(u,c),effects:[{reveal:2},{setRound:'keenUsed'}]}],
+    abilities:[{name:'Chrono-Recalibration',passive:true,drone:true,cost:0,text:"Once per round, during the Resolution Phase, if the host Mech did not attack, it may gain 1 Energy Point (EP)."},{name:'Advanced Keen Eye',passive:true,drone:true,cost:0,text:"Once per round, when the host Mech attacks, you may reveal up to 2 unplayed cards from the target opponent's hand. For each Mech card revealed, the host Mech's ATK is increased by 1 for this attack."}]},
+  raboot:{kind:'support',name:'Raboot Support Drone',cost:4,class:'Pyro',verified:{date:V,rulings:['R-068']},
+    passives:[{on:'afterDamage',oncePer:'round',if:(g,u,c)=>c.target.uid===u.uid&&c.amount>0,effects:[{tempAP:2}]}],
+    abilities:[{name:'Quick Steps',drone:true,once:'round',cost:0,target:'self',text:"Raboot's high-speed movements and battle instincts increase the host Mech's agility, granting +1 Speed Phase and +1 ATK until the end of the round.",effects:[{shift:{max:1,dir:'accel'}},{buff:{atk:1}}]},
+      {name:'Team Spirit',passive:true,drone:true,cost:0,text:"Raboot's loyal and determined nature boosts the host Mech's resolve. Once per round, when the host Mech takes damage, it gains +2 AP until the end of the round."}]},
+  reuniclus:{kind:'support',name:'Reuniclus Support Drone',cost:7,class:'Cosmic',verified:{date:V,rulings:['R-020','R-069']},
+    passives:[{on:'startTurn',if:(g,u,c)=>c.owner===u.owner,effects:[{buff:{atk:1}},{tempAP:1}]},
+      {on:'beforeDamage',oncePer:'game',if:(g,u,c)=>c.target.uid===u.uid&&c.amount>0,effects:[{reduceBy:{n:2,min:0}}]}],
+    abilities:[{name:'Cosmic Nexus',passive:true,drone:true,cost:0,text:"Once per round, during the Resolution Phase, you may increase the Host Mech's ATK and AP by +1 for the duration of its first attack in the round."},{name:'Harmonious Barrier',passive:true,drone:true,cost:0,text:"Once per game, during the Resolution Phase, when an attack hits the Host Mech, you may reduce the damage to its AP and HP by -2 for that attack."}]},
+  spinarak:{kind:'support',name:'Spinarak Support Drone',cost:4,class:'Insect',verified:{date:V,rulings:['R-020','R-024','R-070']},
+    passives:[{on:'afterDamage',oncePer:'game',to:'victim',if:(g,u,c)=>hostHit(u,c)&&c.target.hpNow>0,effects:[{status:'entangled',rounds:3,by:true}]},
+      {on:'beforeDamage',oncePer:'round',if:(g,u,c)=>c.target.uid===u.uid&&c.source.owner!==u.owner&&c.amount>0&&oppOf(g,u).deck.length>0,effects:[{millNullify:true}]},
+      {hides:(g,t,att)=>att.owner!==t.owner&&!!t.tags?.includes('untargetable')}],
+    abilities:[{name:'Entangling Restraints',passive:true,drone:true,cost:0,text:"Once per game, during the Combat Phase, when your host Mech attacks, you may attach an 'Entanglement' token to the target opponent's Mech. While Entangled, the opponent's Mech cannot change speed phases and cannot retreat. If the host Mech moves, this token is removed."},{name:'Phasing Arachno-Camo',passive:true,drone:true,cost:0,text:"Once per round, when your host Mech is targeted for an attack, you may force the opponent to discard the top card of their deck. If the discarded card is a Mech card, the attack misses and the host Mech cannot be targeted again this round."}]},
+  squirtle:{kind:'support',name:'Squirtle Support Drone',cost:6,class:'Aqua',verified:{date:V,rulings:['R-004','R-071']},
+    passives:[{on:'beforeDamage',oncePer:'round',to:'victim',if:(g,u,c)=>c.amount>0&&c.source.owner!==u.owner&&c.target.owner===u.owner&&c.target.class==='Aqua'&&Math.abs(c.target.phase-u.phase)<=1,effects:[{tempAP:2},{stat:{epNow:1},if:{targetFull:true}}]},
+      {on:'enteredPhase',oncePer:'round',to:'mover',if:(g,u,c)=>c.unit.owner!==u.owner&&c.unit.phase===u.phase,effects:[{buff:{atk:-1}}]}],
+    abilities:[{name:'Hydro-Aura',passive:true,drone:true,cost:0,text:"Once per round, when an allied 'Aqua' class Mech on the same zone is targeted by an attack, you may grant it +2 Armor Points (AP) before damage is calculated. If that allied Mech is at full HP, it also gains 1 temporary Energy Point (EP). (This ability can be used once per turn)."},{name:'Hydrant Stream',passive:true,drone:true,cost:0,text:"Once per round, when an enemy Mech accelerates into the same phase as your host Mech, you may trigger this ability. All enemy Mechs in that phase have their Attack Points (ATK) reduced by -1 for the remainder of the round."}]},
+  zubat:{kind:'support',name:'Zubat Support Drone',cost:5,class:'Toxic',verified:{date:V,rulings:['R-020','R-072']},
+    passives:[{on:'afterDamage',oncePer:'round',to:'victim',if:(g,u,c)=>hostHit(u,c)&&c.target.hpNow>0&&Phase.effectiveAP(c.target)>0,effects:[{stat:{apNow:-1}}]}],
+    abilities:[{name:'Echolocation Venom',passive:true,drone:true,cost:0,text:"Once per round, when the host Mech attacks, the target Mech's Armor Points (AP) are reduced by an additional 1 Point."},
+      {name:'Sonic Confusion',drone:true,oncePerGame:true,cost:0,range:1,forceTarget:true,text:"Once per game, during the Resolution Phase, you may force an enemy Mech in range to attack a different valid target of your choice. This attack must target the other Mech if possible.",effects:[{status:'confused',rounds:1,at:true}]}]},
+  thermal:{kind:'armor',name:'Ablative Thermal Armor',cost:3,classes:['Pyro','Lightning'],verified:{date:V,rulings:['R-026']},immune:[{names:['overheated','burned']}],
+    abilities:[{name:'Effect',passive:true,cost:0,text:"Negates status conditions like 'Overheated' and reduces incoming ATK damage from Pyro and Lightning Mechs by half (rounded down). If this Armor is given to a Pyro or Lightning Mech they will gain 2\u00d7 bonus armor."}]},
+  cryo:{kind:'armor',name:'Cryo-Insulated Frost Armor',cost:3,classes:['Arctic'],verified:{date:V,rulings:['R-004','R-073']},immune:[{names:['frozen','slowed'],fromClass:['Arctic']}],
+    abilities:[{name:'Effect',passive:true,cost:0,text:"Prevents freezing or speed-reduction effects from Arctic Mechs. Grants +2 AP when deployed in cold-themed Zone cards. If this armor is given to a Arctic Mech it will gain 2\u00d7 bonus armor."}]},
+  hydro:{kind:'armor',name:'Hydro-Sealed Pressurized Plating',cost:4,classes:['Aqua','Toxic'],verified:{date:V,rulings:['R-026','R-073']},immune:[{names:['corrosion','toxic','toxin','drenched'],fromClass:['Aqua','Toxic']}],
+    abilities:[{name:'Effect',passive:true,cost:0,text:"Prevents corrosive damage or speed penalties from Aqua and Toxic class attacks. Aqua attacks deal 0 damage to this armor. If this armor is given to an Aqua or Toxic Mech they will gain 2\u00d7 bonus armor."}]}
+};
+// The market the PvP engine sells from.
+const market=Object.fromEntries(Object.entries(items).map(([k,v])=>[k,{name:v.name,kind:v.kind,cost:v.cost,...(v.class?{class:v.class}:{}),...(v.classes?{classes:v.classes}:{})}]));
+// Passives of a Mech include those of its attached drone; its ability slots 3 and 4 are the drone's.
+const passivesOf=u=>[...(defs[u.id]?.passives||[]),...(items[u.support]?.passives||[])];
+const abilitiesOf=u=>[...(defs[u.id]?.abilities||[]),...(defs[u.id]&&items[u.support]?(items[u.support].abilities.map(a=>({...a,drone:true}))):[])];
 const get=id=>defs[id]||null;
-root.CardDefs={defs,get};if(typeof module!=='undefined')module.exports=root.CardDefs;
+root.CardDefs={defs,items,market,get,passivesOf,abilitiesOf};if(typeof module!=='undefined')module.exports=root.CardDefs;
 })(typeof globalThis!=='undefined'?globalThis:this);

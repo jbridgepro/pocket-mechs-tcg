@@ -8,7 +8,7 @@ r=Fx.dealDamage(g,a,ally,{amount:1});assert.equal(go.epNow,1);   // coating gone
 go=make('goodra');const far=make('breloom',{owner:0,phase:go.phase-2,apNow:0});a=foe({phase:2});g=game(go,far,a);Fx.dealDamage(g,a,far,{amount:3});assert.deepEqual([far.coat,go.epNow],[undefined,5]);   // not adjacent
 go=make('goodra',{epNow:1});g=game(go,a);Fx.dealDamage(g,a,go,{amount:3});assert.ok(!go.coat);   // cannot pay
 go=make('goodra');g=game(go,a);Fx.dealDamage(g,a,go,{amount:2,direct:true,noTrigger:true});assert.ok(!go.coat);   // passive damage does not trigger it
-a=foe({phase:2,armor:'hydro'});go=make('goodra');g=game(go,a);Fx.dealDamage(g,a,go,{amount:3});Fx.dealDamage(g,a,go,{amount:3});assert.ok(!Status.has(a,'corrosion'));   // Hydro armor is immune
+a=foe({phase:2,armor:'hydro'});go=make('goodra');g=game(go,a);Fx.dealDamage(g,a,go,{amount:3});Fx.dealDamage(g,a,go,{amount:3});assert.ok(Status.has(a,'corrosion'));   // Hydro armor only stops Aqua and Toxic sources; Goodra is Draconic
 // Toxic Deluge: hazard on a phase next to Goodra (default: the one holding most enemies); 2 damage ignoring armor on entering or ending a turn there
 go=make('goodra');const e1=foe({phase:4,apNow:9,hp:30,hpNow:30}),e2=foe({phase:4,apNow:9,hp:30,hpNow:30});g=game(go,e1,e2);use(g,go,2);
 assert.deepEqual([go.epNow,g.hazards.length,g.hazards[0].phase,g.hazards[0].rounds],[2,1,4,2]);

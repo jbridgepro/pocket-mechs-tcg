@@ -130,7 +130,7 @@ Reactions fire automatically (Q2) and only on attacks and abilities from enemy M
 
 Also changed: solo mode's standard attacks now go through the shared damage pipeline, so reactions (Glaceon, Goodra, Pikachu...) fire in solo too. In the base-combat PvP tests the cards are stripped to plain stat blocks because several cards now react to hits.
 
-## J. Batch D rulings — **proposed, implemented as written, awaiting your approval**
+## J. Batch D rulings — **approved 2026-10-28** (implemented as written)
 
 New in this batch: a choice dialog (solo and PvP) asks for extra EP (Charizard), overdrive (Blastoise), the form (Deoxys) and a destination or lane (Chien Pao, Talonflame, Blaziken, Dragonite, Goodra, Pikachu, Skarmory...), so the "defaults until Phase 4" limits from earlier batches are gone.
 
@@ -147,3 +147,24 @@ New in this batch: a choice dialog (solo and PvP) asks for extra EP (Charizard),
 | R-061 | Skarmory (extends R-012) | "lower Speed Phase"; "two different enemy Mechs in that Phase" | Steel Wing replaces the standard attack against an enemy in a lower-numbered phase (nearer Phase 1): ATK +2, +1 direct damage if its armor is destroyed; once per round. Spikes Sweep: step to a free adjacent lane (your choice), then 3 damage and -1 AP to up to 2 different enemies within reach of the new lane. |
 
 Known limits: Pulse Punch, Hyper Kick and similar "when this Mech attacks" effects are separate abilities rather than modifiers on every attack; the solo AI still only uses damaging or status abilities.
+
+## K. Drone and armor rulings — **proposed, implemented as written, awaiting your approval**
+
+All 13 drones and 3 armors are in the PvP market at their printed SP cost (the 9 missing drones were added; the bundle's "Arctic" drone is now Glalie, R-018). Drone effects are checked against the verified text in a test. Solo mode has no market, so it has no drones or armor to simulate. A drone's passive effects run as extra passives of its host Mech; drones with an active ability add extra ability buttons (slots 3 and 4) that do not use the one-ability-per-phase limit. A host holds one drone and one armor. Destroying a host takes its drone with it (the +1 VP rule is unchanged).
+
+| ID | Card | Issue | Implemented reading |
+|----|------|-------|--------------------|
+| R-062 | Aipom (extends R-017) | "Equipment cards from your discard pile"; "activate an Equipment's effect an additional time" | Armor goes to your equipment discard when its host is destroyed. Attaching Aipom re-equips the latest one for free (one armor per Mech, so "up to two" is at most one; class bonus applies). Armor has no activatable effect, so Tail-Hand Repair does nothing yet and is flagged as partly simulated. |
+| R-063 | Glalie | "While the host Mech has Armor"; "first 1 damage" | On attach: +2 AP, +1 more if the host wears armor then. +1 EP at the start of each of your turns. It prevents 1 damage from the first hit each round. |
+| R-064 | Celebi (extends R-019) | A Mini Mech with its own HP | When its host is destroyed, Celebi returns to you and can be attached again for free (+2 HP to the new host). Nature's Restoration: once per game, heal 2 an ally or the host within 2 phases; a Plant Mech also loses one negative status. |
+| R-065 | Diglett | Terrain choice; "Resolution Phase" "Economy Step" (R-020) | Earth hosts gain 1 AP when they attack, once per round (the "+1 damage to the target" option is not offered). Seismic Burrow: once per game, move 1 phase toward Phase 1; standard attacks cannot target the host until the round ends (abilities still can). |
+| R-066 | Flaaffy | Temporary AP; "Economy Step" | 2 temporary AP when attached (removed at round end). At the start of your turn, if the host has 1 EP it pays it and its attacks and abilities deal +1 direct damage that round. |
+| R-067 | Hoothoot | Hand reveal | +1 EP at the end of a round in which the host did not attack. On the host's first attack each round the names of up to 2 cards in the opponent's hand are shown in the log; each gives +1 ATK for that attack. |
+| R-068 | Raboot | "+1 Speed Phase" with no trigger | Quick Steps is an active ability (once per round): accelerate 1 phase if a lane is free and +1 ATK. Team Spirit: when the host takes damage, +2 temporary AP once per round. |
+| R-069 | Reuniclus | "first attack in the round" | At the start of your turn the host gets +1 ATK and +1 temporary AP for the round. Harmonious Barrier: once per game an attack that hits the host does 2 less damage. |
+| R-070 | Spinarak (extends R-024) | Entanglement; "top card of their deck" | After the host's first attack of the game the target is Entangled for 3 of its turns (no moving); the token is removed as soon as the host moves. When the host is attacked (once per round) the opponent discards the top card of their deck: the attack misses and the host cannot be targeted for the rest of the round. |
+| R-071 | Squirtle | "same zone"; "accelerates into" | Hydro-Aura covers the host and allied Aqua Mechs within 1 phase of it: +2 temporary AP before an enemy hit (+1 EP if at full HP), once per round. Hydrant Stream: when an enemy Mech moves into the host's phase its ATK is reduced by 1 for the round (once per round). |
+| R-072 | Zubat | Existing engine rule; Sonic Confusion | The extra 1 AP removal on the host's attack (once per round) now lives in the drone definition. Sonic Confusion: once per game, pick an enemy within range and one Mech it can reach: its next attack must go there, even onto its own ally. |
+| R-073 | Cryo and Hydro armor | Which attackers are blocked | Immunities are limited to the classes the card names: Cryo stops Frozen and Slowed from Arctic Mechs; Hydro stops Corrosion, Toxic, Toxin and Drenched from Aqua and Toxic Mechs (Aqua damage to the host stays 0, R-026). Thermal stops Overheated and Burned from anyone and halves Pyro and Lightning damage. Earlier tests that assumed blanket immunity were updated. Cryo's "+2 AP in cold Zone cards" is not simulated. |
+
+Known limits: no Zone cards exist, so zone-dependent drone and armor text stays unsimulated; Aipom's second ability is a placeholder; the solo game has no way to buy drones.

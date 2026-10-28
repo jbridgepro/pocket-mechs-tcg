@@ -11,9 +11,9 @@ T.fire=function(g,name,ctx){
   g._depth=(g._depth||0)+1;
   try{
     for(const u of [...g.units]){
-      for(const [i,p] of (Defs.get(u.id)?.passives||[]).entries()){
+      for(const [i,p] of Defs.passivesOf(u).entries()){
         if(p.on!==name||(p.if&&!p.if(g,u,ctx)))continue;
-        if(p.oncePer){const key=u.uid+':'+i,stamp=p.oncePer==='round'?g.round:g.round+':'+g.turn,used=g._used||(g._used={});if(used[key]===stamp)continue;used[key]=stamp}
+        if(p.oncePer){const key=u.uid+':'+i,stamp=p.oncePer==='game'?'game':p.oncePer==='round'?g.round:g.round+':'+g.turn,used=g._used||(g._used={});if(used[key]===stamp)continue;used[key]=stamp}
         T.runner(g,u,p,ctx);
       }
     }
