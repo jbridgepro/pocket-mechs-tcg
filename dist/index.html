@@ -603,7 +603,7 @@ Scale-Composite Dragonhide Plating on Draconic mechs.</pre></details><h3>Roster 
 <div class="footer"><div><span>POCKET MECHS TCG · LOCAL SAVE</span><span id="status">Ready for deployment</span><span>SOLO PLAYTEST</span></div></div>
 <dialog id="pauseMenu" class="game-dialog" aria-labelledby="pauseTitle"><div class="dialog-heading"><h2 id="pauseTitle">Match menu</h2><button data-close="pauseMenu" aria-label="Close match menu">✕</button></div><div class="dialog-actions"><button id="pauseResume">Resume match</button><button id="pauseHelp">Rules & help</button><button id="pauseSettings">Settings</button><button id="pauseRestart">Restart match</button><button id="pauseHome">Return home</button></div></dialog><dialog id="settingsMenu" class="game-dialog" aria-labelledby="settingsTitle"><div class="dialog-heading"><h2 id="settingsTitle">Settings</h2><button data-close="settingsMenu" aria-label="Close settings">✕</button></div><label class="setting-row"><span><b>Reduce motion</b><small>Minimize animations and transitions.</small></span><input id="settingMotion" type="checkbox"></label><label class="setting-row"><span><b>Battlefield guidance</b><small>Show tips while playing.</small></span><input id="settingGuidance" type="checkbox" checked></label></dialog><dialog id="resultMenu" class="game-dialog" aria-labelledby="resultTitle"><div class="dialog-heading"><h2 id="resultTitle">Match complete</h2><button data-close="resultMenu" aria-label="Close results">✕</button></div><p id="resultScore"></p><div class="dialog-actions"><button id="resultReplay">Play again</button><button id="resultHome">Home</button><button data-close="resultMenu">View battlefield & log</button></div></dialog><div class="modal" id="modal"><div class="modalinner"><div class="sectionhead"><h2 id="modalTitle">Edit card</h2><button id="closeModal">✕</button></div><div id="modalBody"></div></div></div>
 <dialog id="cardPreview" aria-labelledby="previewTitle"><div class="preview-top"><div><span class="preview-kicker">CARD INSPECTION</span><h2 id="previewTitle"></h2></div><button id="previewClose" aria-label="Close card preview">✕</button></div><div class="preview-image-wrap"><img id="previewImage" alt=""></div><p id="previewNote">The printed card and the current playtest rules may differ.</p></dialog><div id="actionHud" role="dialog" aria-modal="true" aria-labelledby="hudTitle"><div class="hud-card"><h3 id="hudTitle">MECH COMMAND</h3><p id="hudDetails">Choose an action.</p><div class="hud-actions"><button id="hudAttack">⚔ Standard ATK</button><button id="hudAbility1">✦ Ability 1</button><button id="hudAbility2">✧ Ability 2</button><button id="hudShift">⇄ Shift Phase</button><button id="hudViewCard">View card art</button><button id="hudCancel" class="hud-cancel">Cancel</button></div></div></div>
-<script src="/deploy-policy.js"></script><script src="/combat-effects.js?v=1"></script><script src="/asset-mechs.js"></script><script src="/pvp-engine.js"></script><script>
+<script src="/deploy-policy.js"></script><script src="/combat-effects.js?v=1"></script><script src="/asset-mechs.js"></script><script src="/pvp-engine.js?v=parity-4"></script><script>
 const starter=[
 {id:'blaziken',name:'Blaziken',class:'Pyro',atk:7,hp:7,ap:3,ep:3,sp:3,speed:2,cost:4,armor:1,ability:'Blazing Combo',effect:'After attacking, gain +1 ATK on your next attack this round.',desc:'Aggressive close-range striker.',art:'/assets/cards/mechs/blaziken.png',wins:0,losses:0},
 {id:'excadrill',name:'Excadrill',class:'Earth',atk:6,hp:9,ap:3,ep:2,sp:3,speed:3,cost:4,armor:2,ability:'Drill Rush',effect:'Deal +1 damage if the target is in the same phase.',desc:'Armored burrow assault mech.',art:''},
@@ -638,7 +638,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 const bundledArt={greninja:'/assets/cards/mechs/greninja.jpg',blastoise:'/assets/cards/mechs/blastoise.jpeg',blaziken:'/assets/cards/mechs/blaziken.png',noivern:'/assets/cards/mechs/noivern.png',decidueye:'/assets/cards/mechs/decidueye.png',falinks:'/assets/cards/support/falinks-support-drone.png'};
 function art(c){const saved=String(c.art||'');if(saved&&!saved.startsWith('card-roster/art/'))return saved;return bundledArt[c.id]||''}
 function imageMarkup(c,cls='art'){const src=art(c);const fallback=`<span class="art-placeholder-inner"><strong>${esc(c.name.slice(0,2).toUpperCase())}</strong><small>Artwork not available</small></span>`;return src?`<span class="image-frame ${cls}"><img src="${esc(src)}" alt="${esc(c.name)} artwork" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="art-placeholder" hidden>${fallback}</span></span>`:`<span class="art-placeholder ${cls}">${fallback}</span>`}
-function cardMarkup(c,deploy=false){
+function cardMarkup(c,deploy=false,viewOnly=false){
   const classSlug=String(c.class||'other').toLowerCase();
   const glyph=impactGlyph(c.class);
   const cost1=parseEPCost((c.ability||'')+' '+(c.effect||''));
@@ -702,8 +702,8 @@ function cardMarkup(c,deploy=false){
           <p class="ability-text">${esc(c.effect2||'No description added.')}</p>
         </div>`:''}
       </div>
-      <button type="button" class="card-view" data-preview="${esc(c.id)}">View full card art ↗</button>
-      ${deploy?`<button class="btn-deploy" onclick="chooseDeployment('${c.id}')">${selectedDeployId===c.id?'Selected':'Choose Mech'} · ${c.cost} Scrap</button>`:`<div class="cardtools"><button onclick="importCardImage('${c.id}')">🖼 Import / Replace Image</button><button onclick="editCard('${c.id}')">✎ Edit Stats & Abilities</button></div>`}
+      ${viewOnly?'':`<button type="button" class="card-view" data-preview="${esc(c.id)}">View full card art ↗</button>`}
+      ${viewOnly?'':deploy?`<button class="btn-deploy" onclick="chooseDeployment('${c.id}')">${selectedDeployId===c.id?'Selected':'Choose Mech'} · ${c.cost} Scrap</button>`:`<div class="cardtools"><button onclick="importCardImage('${c.id}')">🖼 Import / Replace Image</button><button onclick="editCard('${c.id}')">✎ Edit Stats & Abilities</button></div>`}
     </div>
   </article>`;
 }
@@ -864,4 +864,4 @@ function initializeMobileExperience(){
  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('resultReplay').onclick=()=>{$('resultMenu').close();show('battle');reset()};$('resultHome').onclick=()=>{$('resultMenu').close();updateHome();show('home')};
 }
 load();initializeMobileExperience();requestAnimationFrame(frame);window.deploy=deploy;window.selectPhase=selectPhase;window.unitClick=unitClick;window.activateAbility=activateAbility;window.editCard=editCard;window.importCardImage=importCardImage;window.removeCard=removeCard;
-</script><script src="/pvp-ui.js?v=hand-fix-3"></script></body></html>
+</script><script src="/pvp-ui.js?v=parity-4"></script></body></html>
