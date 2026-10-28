@@ -148,7 +148,7 @@ New in this batch: a choice dialog (solo and PvP) asks for extra EP (Charizard),
 
 Known limits: Pulse Punch, Hyper Kick and similar "when this Mech attacks" effects are separate abilities rather than modifiers on every attack; the solo AI still only uses damaging or status abilities.
 
-## K. Drone and armor rulings — **proposed, implemented as written, awaiting your approval**
+## K. Drone and armor rulings — **approved 2026-10-28** (implemented as written)
 
 All 13 drones and 3 armors are in the PvP market at their printed SP cost (the 9 missing drones were added; the bundle's "Arctic" drone is now Glalie, R-018). Drone effects are checked against the verified text in a test. Solo mode has no market, so it has no drones or armor to simulate. A drone's passive effects run as extra passives of its host Mech; drones with an active ability add extra ability buttons (slots 3 and 4) that do not use the one-ability-per-phase limit. A host holds one drone and one armor. Destroying a host takes its drone with it (the +1 VP rule is unchanged).
 

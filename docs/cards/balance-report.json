@@ -1,0 +1,1074 @@
+{
+ "games": 2000,
+ "seed": 42,
+ "wins": [
+  661,
+  1339,
+  0
+ ],
+ "stats": {
+  "cards": {
+   "asset-goodra": {
+    "drafted": 460,
+    "draftedWins": 224,
+    "deployed": 790,
+    "deployedWins": 408,
+    "attacks": 1277,
+    "attackDmg": 7971,
+    "abil": {
+     "2": {
+      "uses": 450,
+      "dmg": 0,
+      "kills": 0
+     },
+     "3": {
+      "uses": 7,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 3,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-manectric": {
+    "drafted": 514,
+    "draftedWins": 280,
+    "deployed": 849,
+    "deployedWins": 467,
+    "attacks": 828,
+    "attackDmg": 5781,
+    "abil": {
+     "2": {
+      "uses": 1029,
+      "dmg": 7048,
+      "kills": 405
+     },
+     "4": {
+      "uses": 2,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-typhlosion": {
+    "drafted": 469,
+    "draftedWins": 238,
+    "deployed": 753,
+    "deployedWins": 391,
+    "attacks": 344,
+    "attackDmg": 2794,
+    "abil": {
+     "2": {
+      "uses": 659,
+      "dmg": 8151,
+      "kills": 342
+     },
+     "4": {
+      "uses": 3,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-sandslash": {
+    "drafted": 506,
+    "draftedWins": 275,
+    "deployed": 803,
+    "deployedWins": 423,
+    "attacks": 1215,
+    "attackDmg": 7952,
+    "abil": {
+     "1": {
+      "uses": 645,
+      "dmg": 0,
+      "kills": 0
+     },
+     "2": {
+      "uses": 72,
+      "dmg": 798,
+      "kills": 36
+     },
+     "3": {
+      "uses": 2,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 1,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-noivern": {
+    "drafted": 548,
+    "draftedWins": 275,
+    "deployed": 830,
+    "deployedWins": 420,
+    "attacks": 1121,
+    "attackDmg": 6698,
+    "abil": {
+     "1": {
+      "uses": 707,
+      "dmg": 2055,
+      "kills": 114
+     },
+     "2": {
+      "uses": 362,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 1,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-breloom": {
+    "drafted": 485,
+    "draftedWins": 220,
+    "deployed": 827,
+    "deployedWins": 392,
+    "attacks": 705,
+    "attackDmg": 2704,
+    "abil": {
+     "1": {
+      "uses": 77,
+      "dmg": 126,
+      "kills": 49
+     },
+     "2": {
+      "uses": 617,
+      "dmg": 2427,
+      "kills": 160
+     },
+     "3": {
+      "uses": 8,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 3,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-heracross": {
+    "drafted": 517,
+    "draftedWins": 238,
+    "deployed": 829,
+    "deployedWins": 377,
+    "attacks": 743,
+    "attackDmg": 4303,
+    "abil": {
+     "1": {
+      "uses": 923,
+      "dmg": 0,
+      "kills": 0
+     },
+     "2": {
+      "uses": 492,
+      "dmg": 3230,
+      "kills": 165
+     },
+     "3": {
+      "uses": 2,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 7,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-blaziken": {
+    "drafted": 496,
+    "draftedWins": 233,
+    "deployed": 794,
+    "deployedWins": 400,
+    "attacks": 839,
+    "attackDmg": 6240,
+    "abil": {
+     "1": {
+      "uses": 520,
+      "dmg": 3561,
+      "kills": 233
+     },
+     "2": {
+      "uses": 600,
+      "dmg": 0,
+      "kills": 0
+     },
+     "3": {
+      "uses": 2,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 1,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-blastoise": {
+    "drafted": 511,
+    "draftedWins": 248,
+    "deployed": 843,
+    "deployedWins": 412,
+    "attacks": 1078,
+    "attackDmg": 6663,
+    "abil": {
+     "1": {
+      "uses": 490,
+      "dmg": 2860,
+      "kills": 119
+     },
+     "2": {
+      "uses": 533,
+      "dmg": 0,
+      "kills": 0
+     },
+     "3": {
+      "uses": 10,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 3,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-pikachu": {
+    "drafted": 510,
+    "draftedWins": 235,
+    "deployed": 805,
+    "deployedWins": 355,
+    "attacks": 613,
+    "attackDmg": 1712,
+    "abil": {
+     "2": {
+      "uses": 440,
+      "dmg": 0,
+      "kills": 0
+     },
+     "3": {
+      "uses": 7,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 2,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-articuno": {
+    "drafted": 522,
+    "draftedWins": 252,
+    "deployed": 846,
+    "deployedWins": 442,
+    "attacks": 1111,
+    "attackDmg": 7254,
+    "abil": {
+     "1": {
+      "uses": 582,
+      "dmg": 0,
+      "kills": 0
+     },
+     "2": {
+      "uses": 77,
+      "dmg": 330,
+      "kills": 36
+     },
+     "3": {
+      "uses": 2,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 1,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-skarmory": {
+    "drafted": 494,
+    "draftedWins": 258,
+    "deployed": 808,
+    "deployedWins": 429,
+    "attacks": 1057,
+    "attackDmg": 8901,
+    "abil": {
+     "1": {
+      "uses": 465,
+      "dmg": 5097,
+      "kills": 198
+     },
+     "2": {
+      "uses": 322,
+      "dmg": 1358,
+      "kills": 70
+     },
+     "3": {
+      "uses": 1,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 2,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-jolteon": {
+    "drafted": 518,
+    "draftedWins": 229,
+    "deployed": 839,
+    "deployedWins": 364,
+    "attacks": 750,
+    "attackDmg": 3437,
+    "abil": {
+     "2": {
+      "uses": 1405,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 1,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-talonflame": {
+    "drafted": 521,
+    "draftedWins": 268,
+    "deployed": 870,
+    "deployedWins": 458,
+    "attacks": 1221,
+    "attackDmg": 9021,
+    "abil": {
+     "1": {
+      "uses": 45,
+      "dmg": 0,
+      "kills": 0
+     },
+     "2": {
+      "uses": 683,
+      "dmg": 2585,
+      "kills": 107
+     },
+     "3": {
+      "uses": 2,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 1,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-torterra": {
+    "drafted": 478,
+    "draftedWins": 201,
+    "deployed": 806,
+    "deployedWins": 351,
+    "attacks": 1134,
+    "attackDmg": 5656,
+    "abil": {
+     "1": {
+      "uses": 1545,
+      "dmg": 0,
+      "kills": 0
+     },
+     "2": {
+      "uses": 5,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 1,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-sylveon": {
+    "drafted": 512,
+    "draftedWins": 246,
+    "deployed": 830,
+    "deployedWins": 413,
+    "attacks": 1059,
+    "attackDmg": 6951,
+    "abil": {
+     "1": {
+      "uses": 684,
+      "dmg": 0,
+      "kills": 0
+     },
+     "2": {
+      "uses": 100,
+      "dmg": 694,
+      "kills": 51
+     },
+     "4": {
+      "uses": 2,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-glaceon": {
+    "drafted": 536,
+    "draftedWins": 282,
+    "deployed": 874,
+    "deployedWins": 457,
+    "attacks": 1220,
+    "attackDmg": 4562,
+    "abil": {
+     "1": {
+      "uses": 1121,
+      "dmg": 4291,
+      "kills": 176
+     },
+     "3": {
+      "uses": 3,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 3,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-empoleon": {
+    "drafted": 532,
+    "draftedWins": 255,
+    "deployed": 859,
+    "deployedWins": 406,
+    "attacks": 1133,
+    "attackDmg": 6351,
+    "abil": {
+     "1": {
+      "uses": 33,
+      "dmg": 99,
+      "kills": 6
+     },
+     "2": {
+      "uses": 979,
+      "dmg": 2869,
+      "kills": 316
+     },
+     "3": {
+      "uses": 7,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 1,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-tyranitar": {
+    "drafted": 487,
+    "draftedWins": 297,
+    "deployed": 837,
+    "deployedWins": 495,
+    "attacks": 1428,
+    "attackDmg": 13915,
+    "abil": {
+     "1": {
+      "uses": 877,
+      "dmg": 12619,
+      "kills": 600
+     },
+     "4": {
+      "uses": 3,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-absol": {
+    "drafted": 511,
+    "draftedWins": 227,
+    "deployed": 822,
+    "deployedWins": 385,
+    "attacks": 1023,
+    "attackDmg": 6703,
+    "abil": {
+     "2": {
+      "uses": 786,
+      "dmg": 3091,
+      "kills": 261
+     },
+     "4": {
+      "uses": 2,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-hitmonchan": {
+    "drafted": 523,
+    "draftedWins": 248,
+    "deployed": 839,
+    "deployedWins": 405,
+    "attacks": 303,
+    "attackDmg": 1367,
+    "abil": {
+     "1": {
+      "uses": 364,
+      "dmg": 3289,
+      "kills": 118
+     },
+     "4": {
+      "uses": 2,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-zangoose": {
+    "drafted": 487,
+    "draftedWins": 241,
+    "deployed": 829,
+    "deployedWins": 423,
+    "attacks": 656,
+    "attackDmg": 3163,
+    "abil": {
+     "1": {
+      "uses": 692,
+      "dmg": 0,
+      "kills": 0
+     },
+     "2": {
+      "uses": 600,
+      "dmg": 5775,
+      "kills": 192
+     },
+     "4": {
+      "uses": 1,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-salazzle": {
+    "drafted": 482,
+    "draftedWins": 233,
+    "deployed": 809,
+    "deployedWins": 394,
+    "attacks": 761,
+    "attackDmg": 2085,
+    "abil": {
+     "2": {
+      "uses": 907,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 1,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-infernape": {
+    "drafted": 452,
+    "draftedWins": 226,
+    "deployed": 767,
+    "deployedWins": 383,
+    "attacks": 96,
+    "attackDmg": 823,
+    "abil": {
+     "1": {
+      "uses": 604,
+      "dmg": 7241,
+      "kills": 494
+     },
+     "4": {
+      "uses": 1,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-lugia": {
+    "drafted": 498,
+    "draftedWins": 372,
+    "deployed": 820,
+    "deployedWins": 595,
+    "attacks": 2347,
+    "attackDmg": 21509,
+    "abil": {
+     "1": {
+      "uses": 1303,
+      "dmg": 14042,
+      "kills": 1168
+     },
+     "2": {
+      "uses": 1776,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 4,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-ho-oh": {
+    "drafted": 491,
+    "draftedWins": 290,
+    "deployed": 853,
+    "deployedWins": 491,
+    "attacks": 1752,
+    "attackDmg": 15252,
+    "abil": {
+     "2": {
+      "uses": 2405,
+      "dmg": 0,
+      "kills": 0
+     },
+     "3": {
+      "uses": 5,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 3,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-charizard": {
+    "drafted": 497,
+    "draftedWins": 242,
+    "deployed": 807,
+    "deployedWins": 401,
+    "attacks": 933,
+    "attackDmg": 7072,
+    "abil": {
+     "1": {
+      "uses": 570,
+      "dmg": 3772,
+      "kills": 255
+     },
+     "2": {
+      "uses": 22,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 1,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-beedrill": {
+    "drafted": 527,
+    "draftedWins": 239,
+    "deployed": 849,
+    "deployedWins": 394,
+    "attacks": 485,
+    "attackDmg": 2062,
+    "abil": {
+     "1": {
+      "uses": 622,
+      "dmg": 5338,
+      "kills": 166
+     },
+     "2": {
+      "uses": 15,
+      "dmg": 119,
+      "kills": 12
+     },
+     "3": {
+      "uses": 6,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 2,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-drapion": {
+    "drafted": 506,
+    "draftedWins": 227,
+    "deployed": 844,
+    "deployedWins": 405,
+    "attacks": 732,
+    "attackDmg": 4125,
+    "abil": {
+     "1": {
+      "uses": 650,
+      "dmg": 3629,
+      "kills": 14
+     },
+     "2": {
+      "uses": 156,
+      "dmg": 891,
+      "kills": 122
+     },
+     "4": {
+      "uses": 3,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-milotic": {
+    "drafted": 521,
+    "draftedWins": 272,
+    "deployed": 862,
+    "deployedWins": 437,
+    "attacks": 1384,
+    "attackDmg": 8949,
+    "abil": {
+     "1": {
+      "uses": 789,
+      "dmg": 0,
+      "kills": 0
+     },
+     "2": {
+      "uses": 280,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 5,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-umbreon": {
+    "drafted": 490,
+    "draftedWins": 236,
+    "deployed": 805,
+    "deployedWins": 383,
+    "attacks": 1425,
+    "attackDmg": 2819,
+    "abil": {
+     "2": {
+      "uses": 1518,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 5,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-lycanroc": {
+    "drafted": 472,
+    "draftedWins": 219,
+    "deployed": 799,
+    "deployedWins": 377,
+    "attacks": 1019,
+    "attackDmg": 4326,
+    "abil": {
+     "1": {
+      "uses": 290,
+      "dmg": 1150,
+      "kills": 129
+     },
+     "4": {
+      "uses": 4,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-decidueye": {
+    "drafted": 506,
+    "draftedWins": 246,
+    "deployed": 847,
+    "deployedWins": 406,
+    "attacks": 933,
+    "attackDmg": 5687,
+    "abil": {
+     "2": {
+      "uses": 852,
+      "dmg": 1670,
+      "kills": 194
+     },
+     "4": {
+      "uses": 3,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-dragonite": {
+    "drafted": 468,
+    "draftedWins": 238,
+    "deployed": 765,
+    "deployedWins": 382,
+    "attacks": 740,
+    "attackDmg": 4827,
+    "abil": {
+     "2": {
+      "uses": 25,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 2,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-hitmonlee": {
+    "drafted": 498,
+    "draftedWins": 234,
+    "deployed": 841,
+    "deployedWins": 409,
+    "attacks": 203,
+    "attackDmg": 1149,
+    "abil": {
+     "2": {
+      "uses": 737,
+      "dmg": 4765,
+      "kills": 196
+     },
+     "3": {
+      "uses": 9,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 3,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-chien-pao": {
+    "drafted": 493,
+    "draftedWins": 239,
+    "deployed": 838,
+    "deployedWins": 432,
+    "attacks": 1056,
+    "attackDmg": 5490,
+    "abil": {
+     "1": {
+      "uses": 53,
+      "dmg": 0,
+      "kills": 0
+     },
+     "2": {
+      "uses": 884,
+      "dmg": 4265,
+      "kills": 60
+     },
+     "4": {
+      "uses": 4,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-gardevoir": {
+    "drafted": 487,
+    "draftedWins": 253,
+    "deployed": 818,
+    "deployedWins": 432,
+    "attacks": 1262,
+    "attackDmg": 10711,
+    "abil": {
+     "1": {
+      "uses": 482,
+      "dmg": 935,
+      "kills": 296
+     },
+     "2": {
+      "uses": 1575,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 2,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-leafeon": {
+    "drafted": 483,
+    "draftedWins": 213,
+    "deployed": 813,
+    "deployedWins": 367,
+    "attacks": 843,
+    "attackDmg": 3456,
+    "abil": {
+     "2": {
+      "uses": 1615,
+      "dmg": 0,
+      "kills": 0
+     },
+     "3": {
+      "uses": 4,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 2,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-deoxys": {
+    "drafted": 471,
+    "draftedWins": 193,
+    "deployed": 768,
+    "deployedWins": 334,
+    "attacks": 916,
+    "attackDmg": 2444,
+    "abil": {
+     "1": {
+      "uses": 542,
+      "dmg": 0,
+      "kills": 0
+     },
+     "2": {
+      "uses": 751,
+      "dmg": 0,
+      "kills": 0
+     },
+     "4": {
+      "uses": 3,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   },
+   "asset-greninja": {
+    "drafted": 521,
+    "draftedWins": 358,
+    "deployed": 820,
+    "deployedWins": 535,
+    "attacks": 1883,
+    "attackDmg": 8182,
+    "abil": {
+     "2": {
+      "uses": 2025,
+      "dmg": 13344,
+      "kills": 598
+     },
+     "4": {
+      "uses": 5,
+      "dmg": 0,
+      "kills": 0
+     }
+    }
+   }
+  },
+  "items": {
+   "thermal": {
+    "bought": 64,
+    "wins": 58
+   },
+   "aipom": {
+    "bought": 32,
+    "wins": 29
+   },
+   "reuniclus": {
+    "bought": 17,
+    "wins": 16
+   },
+   "celebi": {
+    "bought": 85,
+    "wins": 61
+   },
+   "hoothoot": {
+    "bought": 1087,
+    "wins": 540
+   },
+   "falinks": {
+    "bought": 1023,
+    "wins": 491
+   },
+   "cryo": {
+    "bought": 63,
+    "wins": 49
+   },
+   "squirtle": {
+    "bought": 20,
+    "wins": 16
+   },
+   "hydro": {
+    "bought": 45,
+    "wins": 39
+   },
+   "glalie": {
+    "bought": 61,
+    "wins": 51
+   },
+   "flapple": {
+    "bought": 70,
+    "wins": 59
+   },
+   "flaaffy": {
+    "bought": 10,
+    "wins": 10
+   },
+   "diglett": {
+    "bought": 42,
+    "wins": 35
+   },
+   "raboot": {
+    "bought": 30,
+    "wins": 27
+   },
+   "spinarak": {
+    "bought": 24,
+    "wins": 22
+   },
+   "zubat": {
+    "bought": 28,
+    "wins": 20
+   }
+  },
+  "groups": {
+   "buy": {
+    "players": 2018,
+    "wins": 895
+   },
+   "none": {
+    "players": 1982,
+    "wins": 1105
+   }
+  }
+ }
+}
