@@ -1,6 +1,7 @@
 (function(root){
 'use strict';
 const node=typeof module!=='undefined'&&module.exports;
+const Phase=node?require('../deploy-policy.js'):root.DeployPolicy;
 const Defs=node?require('./card-defs.js'):root.CardDefs;
 const Status=node?require('./status.js'):root.RulesStatus;
 const Fx=node?require('./effects.js'):root.RulesEffects;
@@ -77,5 +78,18 @@ function questions(g,u,slot,ids=[]){
   if(a.forceTarget&&ids[0]){const v=g.units.find(x=>x.uid===ids[0]);if(v){const o=g.units.filter(x=>x.uid!==v.uid&&x.hpNow>0&&reach(g,v,x,1,true));if(o.length)qs.push({key:'forced',title:'Force '+v.name+' to attack which Mech?',options:o.map(x=>({value:x.uid,label:x.name+(x.owner===v.owner?' (its ally)':'')}))})}}
   return qs;
 }
-root.Abilities={list,get,describe,reach,canTarget,atkBonus,afterAttack,costOf,targets,canUse,resolve,questions};if(node)module.exports=root.Abilities;
+function score(g,who){
+  const opp=who==='player'?'ai':who==='ai'?'player':1-who;
+  const val=u=>u.hpNow+0.5*Phase.effectiveAP(u)+0.1*u.epNow+0.3*Phase.effectiveAttack(u)+(u.status?.length?-1.5*u.status.length:0);
+  let s=12*(g.players[who].vp-g.players[opp].vp);
+  for(const u of g.units){
+    const sign=u.owner===who?1:-1;
+    s+=sign*val(u);
+    s+=sign*((u.tags?.length||0)+(u.burrowFrom!=null?4:0)+(u.form?3:0)+2*(u.coat||0)+(u.shell?2:0)+(u.tempAP||0)*0.5);
+    for(const h of g.hazards||[])if(h.phase===u.phase&&h.exceptClass!==u.class)s-=sign*h.dmg*h.rounds;
+  }
+  s+=0.4*(g.players[who].scrap-g.players[opp].scrap);
+  return s;
+}
+root.Abilities={list,get,describe,reach,canTarget,atkBonus,afterAttack,costOf,targets,canUse,resolve,questions,score};if(node)module.exports=root.Abilities;
 })(typeof globalThis!=='undefined'?globalThis:this);

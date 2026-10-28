@@ -38,18 +38,7 @@ function checkState(g,problems,tag){
   if(g.stage==='finished'&&g.players[g.winner].vp<15)bad('winner has '+g.players[g.winner].vp+' VP');
 }
 
-function score(g,who){
-  const val=u=>u.hpNow+0.5*Phase.effectiveAP(u)+0.1*u.epNow+0.3*Phase.effectiveAttack(u)+(u.status?.length?-1.5*u.status.length:0);
-  let s=12*(g.players[who].vp-g.players[1-who].vp);
-  for(const u of g.units){
-    const sign=u.owner===who?1:-1;
-    s+=sign*val(u);
-    s+=sign*((u.tags?.length||0)+(u.burrowFrom!=null?4:0)+(u.form?3:0)+2*(u.coat||0)+(u.shell?2:0)+(u.tempAP||0)*0.5);
-    for(const h of g.hazards||[])if(h.phase===u.phase&&h.exceptClass!==u.class)s-=sign*h.dmg*h.rounds;   // standing in a zone is bad for whoever stands there
-  }
-  s+=0.4*(g.players[who].scrap-g.players[1-who].scrap);
-  return s;
-}
+const score=(g,who)=>Abilities.score(g,who);
 const weakest=(a,b)=>a.hpNow+a.apNow-b.hpNow-b.apNow;
 
 function candidates(g,who,rng){
