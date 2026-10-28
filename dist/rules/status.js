@@ -6,13 +6,15 @@ const Defs=node?require('./card-defs.js'):root.CardDefs;
 // it drops at the end of that player's turn, so "1 round" covers their next turn.
 const immunities={thermal:['overheated','burned'],hydro:['corrosion','drenched','toxic','toxin'],cryo:['frozen','slowed']};
 const blockers={attack:['frozen','burned','dazed'],ability:['frozen','bound'],move:['bound']};
-const immune=(u,name)=>(immunities[u.armor]||[]).includes(name)||!!u.immune?.includes(name)||!!u.tags?.includes('statusImmune')||(Defs.get(u.id)?.passives||[]).some(p=>p.immuneAll&&p.immuneAll(u));
+// g is optional: with it, an allied Mech's aura (Ho-Oh) can grant immunity too.
+const immune=(u,name,g)=>(immunities[u.armor]||[]).includes(name)||!!u.immune?.includes(name)||!!u.tags?.includes('statusImmune')||(Defs.get(u.id)?.passives||[]).some(p=>p.immuneAll&&p.immuneAll(u))
+  ||!!g?.units.some(x=>x.owner===u.owner&&x.uid!==u.uid&&(Defs.get(x.id)?.passives||[]).some(p=>p.auraImmune&&p.auraImmune(x,u)));
 const get=(u,name)=>u.status?.find(s=>s.name===name);
 const has=(u,name)=>!!get(u,name);
 // The status that stops this kind of action ('attack' | 'ability' | 'move'), or undefined.
 const blocker=(u,kind)=>blockers[kind].find(n=>has(u,n));
-function add(u,name,{rounds=1,stacks=1,by,forceAlly}={}){
-  if(immune(u,name))return false;
+function add(u,name,{rounds=1,stacks=1,by,forceAlly,g}={}){
+  if(immune(u,name,g))return false;
   const list=u.status||(u.status=[]),s=list.find(x=>x.name===name);
   if(s){s.rounds=Math.max(s.rounds,rounds);s.stacks+=stacks;if(by)s.by=by;if(forceAlly)s.forceAlly=true}else list.push({name,rounds,stacks,...(by?{by}:{}),...(forceAlly?{forceAlly:true}:{})});
   return true;

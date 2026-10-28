@@ -204,6 +204,77 @@ const defs={
       effects:[{stat:{apNow:4}},{heal:2,if:{ownerScrap:{min:2}}}]},
     {name:'Herd Migration',cost:3,range:'any',side:'ally',count:{max:2},pick:(g,u,t)=>t.class==='Plant'&&t.uid!==u.uid,text:"Move up to 2 other friendly Plant Mechs up to 1 Speed Phase. Gain 1 Scrap Point for each Mech moved.",
       effects:[{shift:{max:1,dir:'any'}},{scrap:1,to:'self',if:{moved:true}}]}
+  ]},
+  'asset-blastoise':{verified:{date:V,rulings:['R-012','R-053']},
+    passives:[{atkBonus:(g,u)=>u.shell&&u.apNow>0?1:0},{on:'afterDamage',to:'foe',if:(g,u,c)=>c.target.uid===u.uid&&!!u.shell&&u.apNow<=0,effects:[{flag:'shell',off:true,to:'self'},{damage:2,direct:true,unpreventable:true}]}],
+    abilities:[
+    {name:"Hydro-Sonic Pressurized Barrage & Drench Protocol",cost:7,range:1,text:"(Action) Deal 4 ATK damage to a primary target, and 2 ATK damage to each enemy in its flanking speed phases. The primary target is afflicted with the DRENCHED status condition. Overdrive: Can repeat the primary target damage for +2 EP.",overdrive:{cost:2,effects:[{damage:4}]},
+      effects:[{damage:4},{damage:2,flank:true},{status:'drenched',rounds:2,primary:true},{halveEP:true,primary:true,if:{targetHas:'drenched'}},{shift:{max:1,dir:'decel'},primary:true,if:{targetHas:'drenched'}}]},
+    {name:"Aqua-Shell Fortress & Cannon Synergy",cost:6,target:'self',text:"(Action) This Mech gains +4 AP and draws a support card. While this Mech has AP, all attacks it makes deal +1 damage. If this Mech loses all AP, remove this effect and it deals 2 unblockable damage to one enemy within Range.",
+      effects:[{stat:{apNow:4}},{draw:1},{flag:'shell'}]}
+  ]},
+  'asset-deoxys':{verified:{date:V,rulings:['R-054']},
+    passives:[{on:'endRound',if:(g,u)=>!!u.tags?.includes('dna'),effects:[{stat:{apNow:-3}},{damage:3,direct:true}]}],
+    abilities:[
+    {name:'DNA Overcharge',cost:5,target:'self',text:"Consume 5 EP to gain DNA OVERCHARGE for this round. While DNA OVERCHARGE is active, add +2 ATK, and all damage from this mech to enemy Armor and HP is doubled. At the end of the round, take 3 AP and 3 HP damage as the DNA destabilizes.",effects:[{buff:{atk:2}},{tag:'dna'}]},
+    {name:'Quantum Reconstruction',cost:5,target:'self',require:(g,u)=>u.form?'Already reconstructed.':'',text:"Choose and immediately gain one of the following forms. Defense Form: +4 HP +4 AP \u22122 ATK \u22122 SpPh. Attack Form: +5 ATK +1 EP \u22121 HP \u22121 AP \u22123 SP. Speed Form: +2 SpPh (+2 ATK) \u22122 HP \u22122 AP.",
+      forms:{defense:{label:'Defense Form: +4 HP, +4 AP, −2 ATK, −2 SpPh',delta:{hp:4,ap:4,atk:-2,speed:-2}},attack:{label:'Attack Form: +5 ATK, +1 EP, −1 HP, −1 AP, −3 SP',delta:{atk:5,ep:1,hp:-1,ap:-1,sp:-3}},speed:{label:'Speed Form: +2 SpPh, +2 ATK, −2 HP, −2 AP',delta:{speed:2,atk:2,hp:-2,ap:-2}}},
+      effects:[{form:true}]}
+  ]},
+  'asset-empoleon':{verified:{date:V,rulings:['R-014','R-055']},abilities:[
+    {name:'Aqua Accel Slice',cost:2,range:1,pick:(g,u,t)=>t.phase===u.phase-1,text:"(Action) Spend 2 EP. Accelerate Empoleon by 1 Speed Phase. Deal 3 ATK damage to an enemy unit in your new Speed Phase.",
+      effects:[{shift:{max:1,dir:'accel'},to:'self',required:true},{damage:3,if:{within:0}}]},
+    {name:'Steel Surge Emblem',cost:3,range:'any',pick:(g,u,t)=>t.phase<=u.phase+1,text:"(Action) Spend 3 EP. Restore 2 AP to Empoleon and deal 3 ATK damage to an enemy unit in an adjacent or lower Speed Phase.",
+      effects:[{restoreAP:2,to:'self'},{damage:3}]}
+  ]},
+  'asset-hitmonchan':{verified:{date:V,rulings:['R-056']},
+    passives:[{on:'afterDamage',oncePer:'round',if:(g,u,c)=>c.source.uid===u.uid&&c.amount>0&&u.epNow>=3&&u.apNow<u.ap&&!!(c.spec?.std||c.spec?.ability),effects:[{stat:{epNow:-3}},{restoreAP:2}]}],
+    abilities:[
+    {name:'Pulse Punch Blitz',cost:2,range:1,count:{max:2},asAttack:true,once:'round',text:"Once per round, when this Mech performs an Attack, it can target an additional enemy Mech within targeting range. Both targets receive damage from the attack.",
+      effects:[{damage:{atk:0}},{attackAction:true,to:'self'}]},
+    {name:'Undispleted Fist',passive:true,reactive:true,cost:3,text:"Once per round, after making a successful Attack, you may immediately restore 2 of this Mech's Armor Points."}
+  ]},
+  'asset-hitmonlee':{verified:{date:V,rulings:['R-056']},
+    passives:[{on:'afterDamage',oncePer:'round',if:(g,u,c)=>c.source.uid===u.uid&&!!c.spec?.std&&c.amount>0&&u.epNow>=3&&[u.phase-1,u.phase+1].some(p=>p>=0&&p<=4&&!g.units.some(x=>x.owner===u.owner&&x.uid!==u.uid&&x.phase===p)),effects:[{stat:{epNow:-3}},{shift:{max:1,dir:'any'}},{extraAttack:1}]}],
+    abilities:[
+    {name:'Hyper Kick',passive:true,reactive:true,cost:3,text:"Once per round, after making a successful attack, you may move this Mech to adjacent Speed Phase without using a Speed modification action. If you do, it may perform an additional attack against a different target in its new Speed Phase."},
+    {name:'Stretch Strike',cost:2,range:2,asAttack:true,once:'round',text:"Once per round, when this Mech performs an Attack, you may increase its Attack Points (ATK) by 1. For this attack only, you may target an enemy Mech that is one Speed Phase further away than your normal targeting range.",
+      effects:[{damage:{atk:1}},{attackAction:true,to:'self'}]}
+  ]},
+  'asset-ho-oh':{verified:{date:V,rulings:['R-008','R-057']},
+    passives:[{auraImmune:(ho,ally)=>ally.class==='Aerial'},{on:'startTurn',if:(g,u,c)=>c.owner===u.owner&&u.hpNow<u.hp,effects:[{heal:1}]}],
+    abilities:[
+    {name:'Regenerative Plumage',passive:true,cost:0,text:"This Mech restores 1 Heart Point at the start of each of your turns. As long as this Mech remains on the field, all other allied AERIAL-class Mechs are unaffected by negative status effects."},
+    {name:'Rainbow Wing Overdrive',cost:3,range:'any',side:'ally',count:'all',order:'phase',text:"All allied Mechs gain +1 ATK and +1 SpPh this round. If any allied Mech (including Ho-Oh) is destroyed, it is not placed in the Scrap Pile and instead has its HP set to 1. Limit one resurrection per Mech.",
+      effects:[{buff:{atk:1}},{shift:{max:1,dir:'accel'}},{tag:'rainbow'}]}
+  ]},
+  'asset-infernape':{verified:{date:V,rulings:['R-009','R-010','R-058']},
+    passives:[{atkBonus:(g,u)=>u.hpNow<=3?3:0,costDelta:u=>u.hpNow<=3?-1:0}],
+    abilities:[
+    {name:'Fist Flame Barrage',cost:3,range:1,count:'all',asAttack:true,text:"Pay 3 Energy Points to change this Mech's next attack to target all enemy Mechs within its Targeting Range (current Speed Phase, plus one stage above and below). Each targeted Mech takes this Mech's base ATK -2. This damage ignores AP.",
+      effects:[{damage:{baseAtk:-2},ignoreAP:true},{attackAction:true,to:'self'}]},
+    {name:'Blaze of Glory (Rage)',passive:true,cost:0,text:"If this Mech has 3 or less HP, its base ATK is permanently increased by +3, and all abilities require 1 less EP to activate. This bonus is removed if HP goes above 3."}
+  ]},
+  'asset-leafeon':{verified:{date:V,rulings:['R-004','R-059']},
+    passives:[{on:'startTurn',if:(g,u,c)=>c.owner===u.owner&&u.epNow>=4&&u.hpNow<9,effects:[{stat:{epNow:-4}},{heal:2,cap:9}]}],
+    abilities:[
+    {name:'Solar Regeneration',passive:true,reactive:true,cost:4,text:"While in sunny conditions, you may pay 4 Energy Points at the start of your turn. If paid, heal 2 Heart Points. This ability can heal above maximum HP (up to 9 total HP)."},
+    {name:'Eco-Blade Amplifier',cost:2,target:'self',text:"Pay 2 Energy Points. For the remainder of this round, this Mech's next attack inflicts 1 unblockable damage to the opponent's Heart Points and increases its Attack value by 3 if it has exactly 0 Armor Points.",effects:[{tag:'ecoblade'}]}
+  ]},
+  'asset-sandslash':{verified:{date:V,rulings:['R-005','R-060']},
+    passives:[{hides:(g,t,att)=>att.owner!==t.owner&&!!t.status?.some(s=>s.name==='burrowed')},{on:'startTurn',if:(g,u,c)=>c.owner===u.owner&&u.burrowFrom!=null,effects:[{unburrow:true},{autoAttack:{bonus:2}}]}],
+    abilities:[
+    {name:'Dig & Spike Trap',cost:3,target:'self',text:"If you have fewer active Mechs than the opponent, you may burrow to change this Mech's Speed Phase to Phase 5. If you do, you cannot be targeted this round. In the next round, return to your original Speed Phase and make a standard attack against an adjacent target that deals +2 ATK.",
+      require:(g,u)=>g.units.filter(x=>x.owner===u.owner).length>=g.units.filter(x=>x.owner!==u.owner).length?'You need fewer active Mechs than your opponent.':(u.phase===4||g.units.some(x=>x.owner===u.owner&&x.uid!==u.uid&&x.phase===4)?'Phase 5 is not free.':''),
+      effects:[{burrow:true}]},
+    {name:'Crushing Claw & Rapid Spin',cost:5,range:1,text:"Spend 5 Energy Points to make a devastating sweeping claw attack against one target, dealing full damage plus 3. If the target's Armor is destroyed, you may immediately make another standard attack on an additional target in the same Speed Phase.",
+      effects:[{damage:{atk:3}},{chainAttack:true,if:{targetAPBroken:true}}]}
+  ]},
+  'asset-skarmory':{verified:{date:V,rulings:['R-012','R-061']},abilities:[
+    {name:'Steel Wing',cost:2,range:1,pick:(g,u,t)=>t.phase<u.phase,asAttack:true,once:'round',text:"When attacking an enemy with a lower Speed Phase, this Mech may add +2 ATK for that attack. If the attack reduces Armor to 0, it inflicts 1 damage directly to Heart Points. This ability can be used once per turn.",
+      effects:[{damage:{atk:2}},{damage:1,direct:true,if:{targetAPBroken:true}},{attackAction:true,to:'self'}]},
+    {name:'Spikes Sweep',cost:4,range:2,count:{max:2},text:"This Mech may move to an adjacent Speed Phase (higher or lower) and deal 3 damage to two different enemy Mechs in that Phase. For every Mech within that Speed Phase, it takes 1 point of Armor damage from the spikes.",
+      effects:[{shift:{max:1,dir:'any'},to:'self',required:true,first:true},{damage:3,if:{within:1}},{stat:{apNow:-1},if:{within:1}}]}
   ]}
 };
 const get=id=>defs[id]||null;

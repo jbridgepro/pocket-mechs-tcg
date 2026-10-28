@@ -8,6 +8,8 @@ const Defs=node?require('./card-defs.js'):root.CardDefs;
 const say=(g,t)=>{g.log.unshift(t);g.log=g.log.slice(0,30)};
 const other=o=>o==='player'?'ai':o==='ai'?'player':1-o;
 const passives=u=>Defs.get(u.id)?.passives||[];
+// ATK bonuses from passives (Decidueye, Blastoise's shell, Infernape's rage).
+const atkBonus=(g,u)=>passives(u).reduce((n,p)=>n+(p.atkBonus?p.atkBonus(g,u):0),0);
 const pseudo=(g,name,owner)=>({uid:'src:'+name,name,owner,class:'Toxic',hpNow:1});   // damage source for statuses and hazards
 // Can u reach t? base is the range (number or 'any'); std marks a standard attack (Aerial and Noivern reach any phase).
 function reach(g,u,t,base=1,std=false){
@@ -32,7 +34,8 @@ function dealDamage(g,src,t,spec){
     if(t.armor==='hydro'&&src.class==='Aqua')amount=0;
   }
   let coatUsed=false;
-  if(!spec.noTrigger&&t.coat>0&&amount>0){coatUsed=true;amount--;t.coat--;if(src.hpNow>0&&g.units.includes(src))Status.add(src,'corrosion',{rounds:2,by:t.owner})}
+  if(!spec.noTrigger&&src.tags?.includes('dna')&&src.owner!==t.owner)amount*=2;
+  if(!spec.noTrigger&&t.coat>0&&amount>0){coatUsed=true;amount--;t.coat--;if(src.hpNow>0&&g.units.includes(src))Status.add(src,'corrosion',{rounds:2,by:t.owner,g})}
   const ctx={source:src,target:t,amount,spec};
   if(!spec.noTrigger)Triggers.fire(g,'beforeDamage',ctx);amount=Math.max(0,ctx.amount);
   let ap=0;
@@ -44,7 +47,8 @@ function dealDamage(g,src,t,spec){
   if(spec.ability&&t.tags?.includes('guardian')&&src.owner!==t.owner&&t.hpNow-hp<1)hp=Math.max(0,t.hpNow-1);
   t.hpNow-=hp;
   const events=[{type:'damage',source:src.uid,target:t.uid,amount,ap,hp}];
-  if(!spec.noTrigger)Triggers.fire(g,'afterDamage',{source:src,target:t,amount,ap,hp,coatUsed});
+  if(!spec.noTrigger)Triggers.fire(g,'afterDamage',{source:src,target:t,amount,ap,hp,coatUsed,spec});
+  if(t.hpNow<=0&&t.tags?.includes('rainbow')&&!t.resurrected&&g.units.includes(t)){t.hpNow=1;t.resurrected=true;say(g,t.name+' refuses to fall!');events.push({type:'resurrect',target:t.uid})}
   const destroyed=t.hpNow<=0&&g.units.includes(t);
   if(destroyed){destroy(g,src,t);events.push({type:'destroyed',target:t.uid})}
   return {amount,ap,hp,destroyed,events};
@@ -68,14 +72,21 @@ function holds(c,g,u,t,ctx){
     &&(!c.targetAP||inRange(pre.ap,c.targetAP))&&(!c.targetAPBelowAtk||pre.ap<Phase.effectiveAttack(u))&&(!c.targetSP||inRange(pre.sp,c.targetSP))
     &&(!c.targetToxin||inRange(Status.get(t,'toxin')?.stacks||0,c.targetToxin))&&(!c.targetHas||Status.has(t,c.targetHas))
     &&(c.selfPhase==null||u.phase===c.selfPhase)&&(!c.enemyInPhase||g.units.some(x=>x.owner!==u.owner&&x.phase===u.phase))
-    &&(!c.ownerScrap||inRange(g.players[u.owner].scrap,c.ownerScrap))&&(!c.moved||ctx.moved?.has(t.uid))&&(!c.notMoved||u.movedRound!==g.round);
+    &&(!c.targetAPBroken||(pre.ap>0&&Phase.effectiveAP(t)===0))&&(!c.ownerScrap||inRange(g.players[u.owner].scrap,c.ownerScrap))&&(!c.moved||ctx.moved?.has(t.uid))&&(!c.notMoved||u.movedRound!==g.round);
 }
 // Damage amounts: a number, or {atk:+n} ATK based, {hp:true} current HP, {sp:'Class'} friendly SP total, {mul:n} multiplier.
 function amountOf(a,g,u){
   if(typeof a==='number')return a;
   const sum=a.sp?g.units.filter(x=>x.owner===u.owner&&x.class===a.sp&&!Status.has(x,'drained')).reduce((n,x)=>n+(Number(x.sp)||0),0):0;
-  return ((a.atk!=null?Phase.effectiveAttack(u)+a.atk:0)+(a.hp?u.hpNow:0)+sum+(a.add||0))*(a.mul||1);
+  return ((a.atk!=null?Phase.effectiveAttack(u)+a.atk+atkBonus(g,u):0)+(a.baseAtk!=null?(Number(u.atk)||0)+a.baseAtk+atkBonus(g,u):0)+(a.hp?u.hpNow:0)+sum+(a.add||0))*(a.mul||1);
 }
+// The enemy Mech a reaction answers: the attacker if in reach, otherwise the weakest enemy in reach.
+function pickFoe(g,u,ctx){
+  if(ctx.source&&ctx.source.owner!==u.owner&&g.units.includes(ctx.source)&&reach(g,u,ctx.source,1))return ctx.source;
+  return g.units.filter(x=>x.owner!==u.owner&&x.hpNow>0&&reach(g,u,x,1)).sort((a,b)=>a.hpNow+a.apNow-b.hpNow-b.apNow)[0];
+}
+const weakestInReach=(g,u,not)=>g.units.filter(x=>x.owner!==u.owner&&x.hpNow>0&&x.uid!==not&&reach(g,u,x,1)).sort((a,b)=>a.hpNow+a.apNow-b.hpNow-b.apNow)[0];
+const markAttack=(g,u)=>{u.attacked=true;const p=g.players[u.owner];if(!p.attacks)p.attacks=[];if(!p.attacks.includes(u.phase))p.attacks.push(u.phase);p.combatStarted=true};
 const addTag=(u,t)=>{u.tags=u.tags||[];if(!u.tags.includes(t))u.tags.push(t)};
 const FIELDS=['uid','owner','phase','printedPhase','hpNow','apNow','epNow','roundBuff','attacked','status','tags','bonusAttacks','jump','once','revealed','coat','costMod','support','supportUsed','droneAttached','print','freeDeploy'];
 // Back to the owner's hand as the printed card (attachments lost), free to redeploy.
@@ -113,11 +124,13 @@ function startTurn(g,owner){
 // Interprets an effect list. Each effect runs once per target; to:'self' redirects the result to the caster.
 function run(g,unit,effects,targets,ctx={}){
   const events=[];ctx.killed=ctx.killed||new Set();ctx.pre=ctx.pre||Object.fromEntries(targets.map(t=>[t.uid,{ap:Phase.effectiveAP(t),sp:Number(t.sp)||0}]));
-  for(const e of effects)for(const t of targets){
-    if(!holds(e.if,g,unit,t,ctx)||(e.to!=='self'&&!g.units.includes(t)))continue;
+  for(const e of effects){
+   const list=e.flank?g.units.filter(x=>x.owner!==unit.owner&&x.hpNow>0&&x.uid!==targets[0].uid&&Math.abs(x.phase-targets[0].phase)===1):e.primary?targets.slice(0,1):targets;
+   for(const [i,t] of list.entries()){
+    if((e.first&&i>0)||!holds(e.if,g,unit,t,ctx)||(e.to!=='self'&&!g.units.includes(t)))continue;
     const s=e.to==='self'?unit:t;
     if(e.damage!=null){const r=dealDamage(g,unit,s,{amount:amountOf(e.damage,g,unit)+(e.extra||0)*(ctx.extra||0),ignoreAP:e.ignoreAP,direct:e.direct,noTrigger:ctx.fromPassive||e.unpreventable,ability:ctx.isAbility,range:ctx.range});events.push(...r.events);if(r.destroyed)ctx.killed.add(s.uid)}
-    if(e.heal!=null){const amount=Math.max(0,Math.min(e.heal,s.hp-s.hpNow));s.hpNow+=amount;events.push({type:'heal',target:s.uid,amount})}
+    if(e.heal!=null){const amount=Math.max(0,Math.min(e.heal,(e.cap||s.hp)-s.hpNow));s.hpNow+=amount;events.push({type:'heal',target:s.uid,amount})}
     if(e.restoreAP!=null){
       const cap=Math.min(10,Math.max(s.ap,s.apNow)),gain=Math.max(0,Math.min(e.restoreAP,cap-s.apNow));s.apNow+=gain;events.push({type:'restoreAP',target:s.uid,amount:gain});
       const left=e.restoreAP-gain,heal=e.overflow==='heal'?Math.max(0,Math.min(left,s.hp-s.hpNow)):0;
@@ -126,7 +139,7 @@ function run(g,unit,effects,targets,ctx={}){
     if(e.buff)for(const [stat,n] of Object.entries(e.buff)){if(stat==='atk')s.roundBuff=(s.roundBuff||0)+n;events.push({type:'buff',target:s.uid,stat,amount:n})}
     if(e.stat)for(const [stat,n] of Object.entries(e.stat)){s[stat]=Math.max(0,(Number(s[stat])||0)+n);if(stat==='apNow'||stat==='epNow')s[stat]=Math.min(10,s[stat]);events.push({type:'stat',target:s.uid,stat,amount:n})}
     if(e.tempAP){const gain=Math.max(0,Math.min(e.tempAP,10-s.apNow));s.apNow+=gain;s.tempAP=(s.tempAP||0)+gain;events.push({type:'restoreAP',target:s.uid,amount:gain})}
-    if(e.status){const applied=Status.add(s,e.status,{rounds:e.rounds||1,stacks:e.stacks||1,by:e.by?unit.uid:undefined,forceAlly:e.forceAlly});events.push({type:'status',target:s.uid,name:e.status,applied})}
+    if(e.status){const applied=Status.add(s,e.status,{rounds:e.rounds||1,stacks:e.stacks||1,by:e.by?unit.uid:undefined,forceAlly:e.forceAlly,g});events.push({type:'status',target:s.uid,name:e.status,applied})}
     if(e.cleanse){Status.cleanse(s);events.push({type:'cleanse',target:s.uid})}
     if(e.tag){addTag(s,e.tag);events.push({type:'tag',target:s.uid,name:e.tag})}
     if(e.costMod!=null)s.costMod=e.costMod;
@@ -147,10 +160,38 @@ function run(g,unit,effects,targets,ctx={}){
     }
     if(e.hazard){const phase=placeHazard(g,s,e.hazard,ctx.choices?.phase);events.push({type:'hazard',target:s.uid,phase,name:e.hazard.name||'Toxic Zone'})}
     if(e.recall){recall(g,s);events.push({type:'recall',target:s.uid})}
+    if(e.draw){const p=g.players[s.owner];for(let k=0;k<e.draw;k++)if(p.deck?.length&&p.hand.length<10){p.hand.push(p.deck.shift());events.push({type:'draw',target:s.uid})}}
+    if(e.flag){s[e.flag]=!e.off}
+    if(e.halveEP){s.epNow=Math.floor(s.epNow/2);s.bonusAttacks=0;events.push({type:'stat',target:s.uid,stat:'epNow',amount:0})}
+    if(e.attackAction)markAttack(g,s);
+    if(e.chainAttack){const x=weakestInReach(g,unit,t.uid);if(x){const r=dealDamage(g,unit,x,{amount:Phase.effectiveAttack(unit)+atkBonus(g,unit),std:true});events.push(...r.events)}}
+    if(e.autoAttack){const x=weakestInReach(g,unit);if(x){markAttack(g,unit);const r=dealDamage(g,unit,x,{amount:Phase.effectiveAttack(unit)+atkBonus(g,unit)+(e.autoAttack.bonus||0),std:true});events.push(...r.events)}}
+    if(e.burrow&&s.phase!==4&&!g.units.some(x=>x.owner===s.owner&&x.uid!==s.uid&&x.phase===4)){s.burrowFrom=s.phase;events.push({type:'move',target:s.uid,from:s.phase,to:4});s.phase=4;s.movedRound=g.round;Status.add(s,'burrowed',{rounds:2,g})}
+    if(e.unburrow&&s.burrowFrom!=null){
+      const free=p=>!g.units.some(x=>x.owner===s.owner&&x.uid!==s.uid&&x.phase===p),home=[s.burrowFrom,...[0,1,2,3,4].sort((a,b)=>Math.abs(a-s.burrowFrom)-Math.abs(b-s.burrowFrom))].find(free);
+      Status.remove(s,'burrowed');s.burrowFrom=null;if(home!=null&&home!==s.phase){events.push({type:'move',target:s.uid,from:s.phase,to:home});s.phase=home;enterPhase(g,s)}
+    }
+    if(e.form){
+      const f=ctx.forms?.[ctx.choices?.form]||ctx.forms?.[Object.keys(ctx.forms||{})[0]];
+      if(f&&!s.form){
+        s.form=ctx.forms[ctx.choices?.form]?ctx.choices.form:Object.keys(ctx.forms)[0];const d=f.delta;
+        if(d.hp){s.hp=Math.max(1,s.hp+d.hp);s.hpNow=Math.max(1,Math.min(s.hp,s.hpNow+d.hp))}
+        if(d.ap)s.apNow=Math.max(0,Math.min(10,s.apNow+d.ap));if(d.atk)s.atk=Math.max(0,s.atk+d.atk);
+        if(d.ep)s.epNow=Math.max(0,Math.min(10,s.epNow+d.ep));if(d.sp)s.sp=Math.max(0,(Number(s.sp)||0)+d.sp);
+        if(d.speed){const opts=shiftOptions(g,s,{max:Math.abs(d.speed),dir:d.speed>0?'accel':'decel'},null,false);if(opts.length){const to=d.speed>0?Math.min(...opts):Math.max(...opts);events.push({type:'move',target:s.uid,from:s.phase,to});s.phase=to;s.movedRound=g.round;enterPhase(g,s)}}
+        events.push({type:'form',target:s.uid,name:s.form});
+      }
+    }
+   }
   }
   return events;
 }
 // A passive's effects target the unit that owns it, the attacker, or the damaged unit. Damage from a passive never re-triggers passives.
-Triggers.runner=(g,unit,p,ctx)=>(/Damage$/.test(p.on)&&say(g,unit.name+' reacts.'),run(g,unit,p.effects,[p.to==='attacker'?ctx.source:p.to==='victim'?ctx.target:unit],{fromPassive:true,hit:ctx}));
-root.RulesEffects={say,other,reach,destroy,dealDamage,run,shiftOptions,amountOf,startTurn,enterPhase,endTurnHazards,expireHazards,placeHazard};if(node)module.exports=root.RulesEffects;
+Triggers.runner=(g,unit,p,ctx)=>{
+  const subject=p.to==='attacker'?ctx.source:p.to==='victim'?ctx.target:p.to==='foe'?pickFoe(g,unit,ctx):unit;
+  if(!subject)return [];
+  if(/Damage$/.test(p.on))say(g,unit.name+' reacts.');
+  return run(g,unit,p.effects,[subject],{fromPassive:true,hit:ctx});
+};
+root.RulesEffects={say,other,reach,atkBonus,weakestInReach,markAttack,destroy,dealDamage,run,shiftOptions,amountOf,startTurn,enterPhase,endTurnHazards,expireHazards,placeHazard};if(node)module.exports=root.RulesEffects;
 })(typeof globalThis!=='undefined'?globalThis:this);
