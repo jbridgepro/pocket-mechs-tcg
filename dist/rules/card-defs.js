@@ -206,7 +206,7 @@ const defs={
       effects:[{shift:{max:1,dir:'any'}},{scrap:1,to:'self',if:{moved:true}}]}
   ]},
   'asset-blastoise':{verified:{date:V,rulings:['R-012','R-053']},
-    passives:[{atkBonus:(g,u)=>u.shell&&u.apNow>0?1:0},{on:'afterDamage',to:'foe',if:(g,u,c)=>c.target.uid===u.uid&&!!u.shell&&u.apNow<=0,effects:[{flag:'shell',off:true,to:'self'},{damage:2,direct:true,unpreventable:true}]}],
+    passives:[{atkBonus:(g,u)=>u.shell&&Phase.effectiveAP(u)>0?1:0},{on:'afterDamage',to:'foe',if:(g,u,c)=>c.target.uid===u.uid&&!!u.shell&&Phase.effectiveAP(u)<=0,effects:[{flag:'shell',off:true,to:'self'},{damage:2,direct:true,unpreventable:true}]}],
     abilities:[
     {name:"Hydro-Sonic Pressurized Barrage & Drench Protocol",cost:7,range:1,text:"(Action) Deal 4 ATK damage to a primary target, and 2 ATK damage to each enemy in its flanking speed phases. The primary target is afflicted with the DRENCHED status condition. Overdrive: Can repeat the primary target damage for +2 EP.",overdrive:{cost:2,effects:[{damage:4}]},
       effects:[{damage:4},{damage:2,flank:true},{status:'drenched',rounds:2,primary:true},{halveEP:true,primary:true,if:{targetHas:'drenched'}},{shift:{max:1,dir:'decel'},primary:true,if:{targetHas:'drenched'}}]},

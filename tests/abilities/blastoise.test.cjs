@@ -14,5 +14,6 @@ b=make('blastoise',{apNow:3});g=game(b);g.players[0].deck=[{id:'x'},{id:'y'}];us
 assert.equal(Abilities.atkBonus(g,b),1);b.apNow=0;assert.equal(Abilities.atkBonus(g,b),0);
 b=make('blastoise',{apNow:2,shell:true});const a=foe({phase:b.phase,apNow:0,hp:20,hpNow:20});g=game(b,a);Fx.dealDamage(g,a,b,{amount:2,std:true});assert.deepEqual([!!b.shell,a.hpNow],[false,18]);
 Fx.dealDamage(g,a,b,{amount:2,std:true});assert.equal(a.hpNow,18);   // effect is gone
+b=make('blastoise',{apNow:1,printedPhase:5,phase:3,shell:true});g=game(b);assert.equal(Abilities.atkBonus(g,b),0);b.phase=4;assert.equal(Abilities.atkBonus(g,b),1);
 b=make('blastoise',{apNow:9,hand:0});g=game(b);g.players[0].hand=Array(10).fill({id:'h'});g.players[0].deck=[{id:'x'}];use(g,b,2);assert.equal(g.players[0].deck.length,1);   // hand full: no draw
 console.log('Blastoise: barrage, drench, overdrive, aqua-shell and shell break passed.');

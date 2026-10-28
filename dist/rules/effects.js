@@ -120,7 +120,7 @@ const expireHazards=g=>{g.hazards=(g.hazards||[]).map(h=>({...h,rounds:h.rounds-
 function startTurn(g,owner){
   for(const u of [...g.units]){
     if(u.owner!==owner||!u.status)continue;
-    if(Status.has(u,'toxic')){if(u.apNow>1)u.apNow--;if(u.hpNow>1)u.hpNow--;say(g,u.name+' suffers Toxic damage.')}
+    if(Status.has(u,'toxic')){if(Phase.effectiveAP(u)>1)Phase.absorbAP(u,1);if(u.hpNow>1)u.hpNow--;say(g,u.name+' suffers Toxic damage.')}
     const c=Status.get(u,'corrosion');
     if(c&&g.units.includes(u)){say(g,u.name+' takes '+c.stacks+' corrosion damage.');dealDamage(g,pseudo(g,'Corrosion',other(owner)),u,{amount:c.stacks,direct:true,noTrigger:true})}
   }

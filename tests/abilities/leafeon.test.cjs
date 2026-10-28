@@ -13,5 +13,6 @@ Fx.dealDamage(g,l,t,{amount:3,std:true});Abilities.afterAttack(g,l,t);assert.dee
 Abilities.afterAttack(g,l,t);assert.equal(t.hpNow,29);   // used up
 l=make('leafeon',{apNow:0,tags:['ecoblade']});g=game(l,t);assert.equal(Abilities.atkBonus(g,l),3);
 l=make('leafeon',{apNow:0});g=game(l,t);assert.equal(Abilities.atkBonus(g,l),0);   // not armed
+l=make('leafeon',{apNow:1,printedPhase:3,phase:1,tags:['ecoblade']});g=game(l,t);assert.equal(Abilities.atkBonus(g,l),3);l.phase=2;assert.equal(Abilities.atkBonus(g,l),0);
 assert.match(Abilities.canUse(g,l,1).reason,/Passive/);
 console.log('Leafeon: solar regeneration and eco-blade passed.');

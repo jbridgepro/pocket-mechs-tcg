@@ -18,7 +18,7 @@ const reach=Fx.reach;
 const canTarget=(g,att,t,std=false)=>!passives(t).some(p=>p.hides&&p.hides(g,t,att,std))&&!att.status?.some(s=>s.name==='beguiled'&&s.by===t.uid);
 const costOf=(u,a)=>Math.max(0,a.cost+(u.costMod||0)+passives(u).reduce((n,p)=>n+(p.costDelta?p.costDelta(u):0),0));
 // ATK added to a standard attack: passives, plus Leafeon's Eco-Blade (+3 ATK when it has exactly 0 AP).
-const atkBonus=(g,u)=>Fx.atkBonus(g,u)+(u.tags?.includes('ecoblade')&&u.apNow===0?3:0);
+const atkBonus=(g,u)=>Fx.atkBonus(g,u)+(u.tags?.includes('ecoblade')&&Phase.effectiveAP(u)===0?3:0);
 // Called after a standard attack lands: Eco-Blade adds 1 unblockable damage, once.
 function afterAttack(g,u,t){if(u.tags?.includes('ecoblade')&&g.units.includes(t)){u.tags=u.tags.filter(x=>x!=='ecoblade');Fx.dealDamage(g,u,t,{amount:1,direct:true,noTrigger:true})}}
 function targets(g,u,slot){
