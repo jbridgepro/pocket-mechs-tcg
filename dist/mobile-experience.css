@@ -70,3 +70,22 @@ body[data-screen="battle"] .playtest-note,body[data-screen="pvpLobby"] .playtest
 @media(max-width:480px){.result-hero{padding:26px 18px 8px}.result-emblem{width:48px;height:48px;margin:12px auto 8px}.result-scoreboard{margin:12px 16px 0}.result-actions{margin:0 16px 16px}.result-dialog{max-height:calc(100dvh - 24px)}.result-actions button{font-size:13px}}
 @media(max-height:500px) and (orientation:landscape){.result-dialog{max-height:92dvh}.result-hero{padding:14px 20px 4px}.result-emblem{width:36px;height:36px;margin:6px auto 4px;font-size:19px}.result-hero h2,.result-hero h3{font-size:34px;margin:8px 0 0}.result-hero p{margin:4px auto}.result-scoreboard{margin-top:6px;padding:6px}.result-meta{margin:6px}.result-actions{margin-bottom:12px}}
 @media(prefers-reduced-motion:no-preference){.result-dialog[open] .result-hero,.result-card .result-hero{animation:result-enter .3s ease-out both}@keyframes result-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
+
+/* Home: lead with the play choices and keep the rest of the hangar secondary. */
+body[data-screen="home"] .tabs{margin-bottom:14px}
+.home-hero{padding:clamp(24px,4vw,48px);background:linear-gradient(100deg,#10282ff5 12%,#10242de8 55%,#07141ca6),url('/assets/boards/game-board.jpg') center/cover}
+.home-hero h1{font-size:clamp(42px,6.4vw,70px);margin:14px 0 12px}
+.home-hero p:not(.home-note){font-size:clamp(15px,1.4vw,17px);line-height:1.5;margin:0 0 18px}
+.home-hero button{width:min(100%,360px);min-height:52px}
+.home-hero .home-primary{box-shadow:0 6px 24px #4ee5c326}
+.home-hero .home-note{color:#b7cdca;margin:10px 0 0;line-height:1.4}
+.home-section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 2px 10px}
+.home-section-heading h2{margin:0;font:700 21px/1 'Barlow Condensed',sans-serif;letter-spacing:.025em;text-transform:uppercase;color:#e7f3f1}
+.home-section-heading span{font-size:10px;letter-spacing:.12em;color:#91b0ae;font-weight:700}
+.home-links{margin:0 0 14px;gap:10px}
+.home-links button{min-height:68px;transition:border-color .16s ease,background .16s ease}
+.home-links button:hover{background:#18353b;border-color:#70b4a9}
+.home-links button:focus-visible,.home-hero button:focus-visible{outline:3px solid #ffcb77;outline-offset:3px}
+@media(max-width:700px){body[data-screen="home"] .tabs{margin-bottom:10px}.home-hero{padding:26px 20px}.home-hero h1{font-size:clamp(40px,10vw,52px)}.home-section-heading{margin-top:20px}.home-links button{min-height:70px}.home-links b{font-size:13px}.home-section-heading span{font-size:9px}}
+@media(max-width:360px){.home-hero h1{font-size:38px}.home-section-heading span{display:none}}
+@media(max-height:500px) and (orientation:landscape){.home-hero{padding:16px 24px}.home-hero h1{font-size:38px;margin:8px 0}.home-hero p:not(.home-note){margin:5px 0}.home-section-heading{margin-top:14px}}
