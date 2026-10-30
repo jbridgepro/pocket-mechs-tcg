@@ -77,6 +77,7 @@ function next(){
   if(!queue.length){timer=null;return}
   const e=queue.shift(),root=board(e.mode);
   if(!root||!root.closest('.screen.active')){next();return}
+  window.GameAudio?.effect(e.kind,e.className);
 
   const b=root.getBoundingClientRect();
   layer=document.createElement('div');
