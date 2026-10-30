@@ -89,3 +89,7 @@ body[data-screen="home"] .tabs{margin-bottom:14px}
 @media(max-width:700px){body[data-screen="home"] .tabs{margin-bottom:10px}.home-hero{padding:26px 20px}.home-hero h1{font-size:clamp(40px,10vw,52px)}.home-section-heading{margin-top:20px}.home-links button{min-height:70px}.home-links b{font-size:13px}.home-section-heading span{font-size:9px}}
 @media(max-width:360px){.home-hero h1{font-size:38px}.home-section-heading span{display:none}}
 @media(max-height:500px) and (orientation:landscape){.home-hero{padding:16px 24px}.home-hero h1{font-size:38px;margin:8px 0}.home-hero p:not(.home-note){margin:5px 0}.home-section-heading{margin-top:14px}}
+
+/* Give the solo battlefield the full workspace; the match menu remains available. */
+body[data-screen="battle"] .zonebar,body[data-screen="battle"] .tabs{display:none}
+.match-zone-info{margin:10px 0 4px;padding:10px 12px;border:1px solid #365a58;border-radius:10px;color:#c7ded5;font-size:12px}.match-zone-info strong{display:block;color:#92e6d2;font-size:14px}.match-zone-info small{display:block;color:#a8c4ba;margin-top:2px}
