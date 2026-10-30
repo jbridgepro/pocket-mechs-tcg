@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const ctx={window:{},document:{readyState:'loading',addEventListener(){}},matchMedia:()=>({matches:true})};vm.createContext(ctx);vm.runInContext(fs.readFileSync('dist/battle-ui.js','utf8'),ctx);
+const c={id:'a"b',name:'<Mech & Co>',art:'" onerror="bad',cost:3,atk:5,hp:7,ap:4,ep:2,ability:'<Attack>',effect:'Choose & strike'};
+const before=JSON.stringify(c),hand=ctx.window.BattleUI.handCard(c,'data-choose-deploy="card"'),details=ctx.window.BattleUI.details(c);
+assert.match(hand,/&lt;Mech &amp; Co&gt;/);assert.doesNotMatch(hand,/<Mech/);assert.match(hand,/data-choose-deploy="card"/);assert.match(hand,/aria-label=/);assert.match(details,/data-preview="a&quot;b"/);assert.match(details,/ATK 5 · HP 7 · AP 4 · EP 2/);assert.match(details,/&lt;Attack&gt;/);assert.equal(JSON.stringify(c),before,'Presentation must not rewrite printed stats');console.log('Shared card presentation escapes imported data and preserves printed stats.');
