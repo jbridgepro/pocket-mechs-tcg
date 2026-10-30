@@ -22,3 +22,4 @@
 @media(max-width:700px), (max-height:500px) and (max-width:1000px){.battle-hand .turn-prompt{margin:0;font-size:11px;line-height:16px}}
 @media(max-height:500px) and (max-width:1000px) and (orientation:landscape){.battle-hand:has(.turn-prompt:not([hidden])) #deployCards,.battle-hand:has(.turn-prompt:not([hidden])) .pvp-grid{max-height:calc(100dvh - 115px)}}
 #hudShift[hidden],#pvpShift[hidden]{display:none!important}
+#endTurnConfirm .keep-playing{background:#95ead7;color:#06251f;border-color:#95ead7}#endTurnConfirm li{margin:10px 0;color:#cde5df}#endTurnConfirm .battle-sheet-body{padding-bottom:20px}
